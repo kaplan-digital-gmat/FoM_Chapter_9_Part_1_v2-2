@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="generator" content="FoM Lesson Shell 1.7.1">
+<meta name="generator" content="FoM Lesson Shell 1.9.0">
 <title>Ch 9 Word Problems, Lesson 1 of 2</title>
 <style>
 :root{
@@ -394,7 +394,7 @@ svg.hgrid{max-width:100%;height:auto;display:block;margin:4px auto}
   --accent:#1e3a8a; --sel:#dbe5f7; --selb:#1e3a8a;
   --ok:#166534; --okbg:#f0f8f2; --bad:#7c4a03; --badbg:#fdf6e7; --info:#1e3a8a; --infobg:#f1f5fc;
 }
-html{font-size:calc(16px * var(--fs));scroll-padding-top:calc(var(--hdr) + 14px)}
+html{font-size:calc(100% * var(--fs));scroll-padding-top:calc(var(--hdr) + 14px)}
 body{font-family:var(--sans);font-size:1rem;line-height:1.6;background:var(--bg);color:var(--text)}
 h1,h2,h3,h4{font-family:var(--serif);color:var(--primary);font-weight:700}
 :focus-visible{outline:3px solid var(--p2);outline-offset:2px}
@@ -620,22 +620,20 @@ main{max-width:1400px;margin:0 auto;padding:16px 18px 40px}
 .gl-item .gl-other{font-size:.8rem;margin-left:8px;color:var(--muted)}
 .gl-item .gl-go{font:inherit;font-size:.8rem;margin-left:8px;cursor:pointer;color:var(--p2);background:none;border:0;padding:2px 4px;text-decoration:underline;min-height:24px}
 
-/* stacked layout */
-@media (max-width:900px){
-  .hdr{padding:6px 12px}
-  .lcard,.lcard.one,.lcard.one:has(.doit.collapsed){grid-template-columns:minmax(0,1fr)}
-  .col.learn{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);border-radius:6px 6px 0 0}
-  .col.learn .colbody{overflow:visible}
-  .col.doit{border-radius:0 0 6px 6px}
-  .caret{display:none}
-  .col.collapsed .colbody{display:block}
-  .col.collapsed .colhead{flex-direction:row;min-height:0;padding:10px 18px;border-bottom:1px solid var(--line)}
-  .col.collapsed .ctitle{writing-mode:horizontal-tb}
-  .colbody{padding:18px}
-  .skipdoit{display:inline}
-  .flashcard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hero-band h1{font-size:2rem}
-}
+/* stacked layout (1.8.0, Review #80): html.stk is set by the engine from the lesson area width and the text size */
+html.stk .hdr{padding:6px 12px}
+html.stk .lcard,html.stk .lcard.one,html.stk .lcard.one:has(.doit.collapsed){grid-template-columns:minmax(0,1fr)}
+html.stk .col.learn{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);border-radius:6px 6px 0 0}
+html.stk .col.learn .colbody{overflow:visible}
+html.stk .col.doit{border-radius:0 0 6px 6px}
+html.stk .caret{display:none}
+html.stk .col.collapsed .colbody{display:block}
+html.stk .col.collapsed .colhead{flex-direction:row;min-height:0;padding:10px 18px;border-bottom:1px solid var(--line)}
+html.stk .col.collapsed .ctitle{writing-mode:horizontal-tb}
+html.stk .colbody{padding:18px}
+html.stk .skipdoit{display:inline}
+html.stk .flashcard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.stk .hero-band h1{font-size:2rem}
 /* phones: header scrolls away, bottom Back/Next, progress bar */
 @media (max-width:620px){
   .hdr{position:static;box-shadow:inset 0 -3px 0 var(--primary)}
@@ -652,13 +650,13 @@ main{max-width:1400px;margin:0 auto;padding:16px 18px 40px}
   .botnav .btn{width:100%;min-height:44px}
   main{padding:10px 10px 10px}
   .lhead h1{font-size:1.25rem}
-  .colbody{padding:14px}
+  .colbody,html.stk .colbody{padding:14px}
   .hero,.hero-band{padding-left:18px;padding-right:18px}
-  .hero-band h1{font-size:1.6rem}
+  .hero-band h1,html.stk .hero-band h1{font-size:1.6rem}
   .reportbox{padding:16px}
   .skill{grid-template-columns:minmax(0,1fr) auto}
   .skill .sb{grid-column:1 / -1;grid-row:2}
-  .flashcard-grid{grid-template-columns:minmax(0,1fr)}
+  .flashcard-grid,html.stk .flashcard-grid{grid-template-columns:minmax(0,1fr)}
   .flashcard{height:13em}
   .map button{padding-right:0}
   .map li.next::after{position:static;display:block}
@@ -682,8 +680,6 @@ math .mb{font-weight:700}
 .bigm math[display="block"]{margin:0}
 .ctrls:empty{display:none}
 .m:has(> math + math){white-space:normal}
-.skipdoit{padding:3px 0;min-height:24px}
-@media (max-width:900px){ .lhead .skipdoit{display:inline-block} }
 .b2[aria-disabled="true"]{border-color:#7d879c}
 .learnbody .ex{overflow-x:auto}
 .skill .sb{height:8px;background:var(--line);border-radius:2px}
@@ -801,9 +797,9 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background
 .result-card.slim .rc-msg,.reportbox .note,.reportbox .sub,.plan-item .why2,.lockbox .sub,.cards .sub,.final .sub,.figcap{font-size:1rem;color:var(--text)}
 .learnbody .ex{font-size:1rem}
 /* every figure grows with the A+ / A− buttons (row 39) */
-svg.ftree,svg.fbar,svg.dcross,svg.hgrid,svg.fig-svg,.tilesfig,.groups{zoom:var(--fs)}
-svg.fig-nl{max-width:calc(560px * var(--fs));min-width:calc(420px * var(--fs))}
-svg.nl{min-width:calc(480px * var(--fs))}
+svg.ftree,svg.fbar,svg.dcross,svg.hgrid,svg.fig-svg,.tilesfig,.groups{zoom:var(--fz, var(--fs))}
+svg.fig-nl{max-width:calc(560px * var(--fz, var(--fs)));min-width:calc(420px * var(--fz, var(--fs)))}
+svg.nl{min-width:calc(480px * var(--fz, var(--fs)))}
 .keypad{grid-template-columns:repeat(10,2.7rem)}
 .key{min-height:2.5rem}
 .key.pm{font-weight:700}
@@ -849,6 +845,7 @@ i.var,.var{font-style:italic;font-family:var(--mathfont)}
              radial-gradient(farthest-side at 100% 50%, rgba(0,0,0,.28), rgba(0,0,0,0)) right center / 12px 100% no-repeat scroll}
 .tblscroll > table{margin:0}
 .tblscroll.isover:focus-visible{outline:3px solid var(--focus, #1d3a8f);outline-offset:2px}
+.stepper.isover:focus-visible,.shiftnum.isover:focus-visible{outline:3px solid var(--focus, #1d3a8f);outline-offset:2px}
 /* 1.7.1: F.ifThen tables: a three-column table on wide screens, stacked rule-then-example blocks on phones (only one is ever displayed, so screen readers get one copy) */
 .ifthen-s{display:none}
 .ifthen-s .itrow{margin:.7em 0;padding:.5em .7em;border-left:3px solid var(--line, #c9d2e3)}
@@ -1124,10 +1121,86 @@ table.pairrow td,table.pairrow th{width:6.5em;padding:3px 6px}
 table.pairrow:not(.head) td{border-top:0}
 table.pairrow.nf td{color:var(--muted)}
 
+/* ===================== v1.8.0 (Dec 14: layout requests and review round Dec 10–11) ===================== */
+/* "Skip to Do It" sits right after LEARN IT and "Back to Learn It" right after DO IT, on the heading line, in slightly smaller text.
+   They show only when the two panes are stacked (html.stk). */
+.colhead .jump{display:none;font-family:var(--sans);font-size:.74rem;font-weight:600;color:var(--p2);padding:3px 0;min-height:24px;line-height:18px;letter-spacing:normal;text-transform:none}
+html.stk .colhead .jump{display:inline-block}
+html.stk .col.learn .colhead{justify-content:flex-start}
+html.stk .col.doit .colhead{flex-wrap:wrap;row-gap:2px;justify-content:flex-start}
+.dstatus:empty{display:none}
+/* header: eBook Chapter through Next move to the next line together, always right-justified */
+.hdr-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px 14px;margin-left:auto;min-width:0}
+.hdr .hdr-actions .tools{margin:0;justify-content:flex-end;flex-wrap:wrap}
+/* Review #73: the keypad fits its box at any width: 10 keys a row, then 5, then fewer */
+.kpwrap{container-type:inline-size;width:100%;max-width:100%}
+.kpwrap .keypad{grid-template-columns:repeat(10,2.7rem)}
+@container (max-width:30.6rem){ .kpwrap .keypad{grid-template-columns:repeat(5,2.75rem)} }
+@container (max-width:15.5rem){ .kpwrap .keypad{grid-template-columns:repeat(auto-fill,minmax(2.6rem,1fr))} }
+/* Review #75: in answer choices, the pieces of an equation share one baseline, so both sides line up across the = sign */
+.choices .choice math, .fq-ct math{vertical-align:baseline}
+/* Review #77: a wrong choice shows only the red ✕, with no line through it */
+.choice.wrong{text-decoration:none}
+.choice.wrong::before{content:none}
+/* Review #81, #82, #128: a variable in a sentence is the same size as in math, with a hair of room before the next character */
+i.var{font-size:1.08em;padding-right:.05em}
+math i.var{font-size:inherit;padding-right:0}
+/* Review #124: Do It work lines show only the math while the student works; the labels appear in the green solution box at the end */
+.wline table.eqs.eqs-lab td.elab{display:none}
+/* Review #76: a labeled row that doesn't fit puts its label on its own line above the math (set by the engine at any width);
+   the math stays lined up on = across the rows */
+table.eqs.eqs-lab.lab-stack{display:grid;grid-template-columns:max-content max-content minmax(0,1fr);column-gap:.3em;align-items:baseline}
+table.eqs.eqs-lab.lab-stack > tbody, table.eqs.eqs-lab.lab-stack tr{display:contents}
+table.eqs.eqs-lab.lab-stack td.elab{grid-column:1 / -1;width:auto!important;padding:.45em 0 0}
+table.eqs.eqs-lab.lab-stack td.elab:empty{display:none}
+table.eqs.eqs-lab.lab-stack td.el{width:auto!important}
+/* Review #98: equations added or subtracted (F.eqsSum), as in the book: the sign to the left of the second equation, a rule under it */
+table.eqs.eqs-sum td.es{padding-right:0;text-align:right;white-space:nowrap}
+table.eqs.eqs-sum .eqp{font-family:var(--mathfont);font-size:1.21em}
+table.eqs.eqs-sum tr.esum td.el, table.eqs.eqs-sum tr.esum td.eo, table.eqs.eqs-sum tr.esum td.er{border-top:1.5px solid currentColor;padding-top:.25em}
+/* Review #123: a figure that builds up step by step (F.stepFig); no animation */
+.stepfig{text-align:center}
+.stepfig .sfsay{margin:6px auto 0;max-width:36em}
+.stepfig .sfrow{justify-content:center}
+table.eqs.eqs-sum tr.esub td.el{padding-left:0}
+
+/* ===================== v1.8.1 (Dec 14: navigation) ===================== */
+/* a visible "Start" label under the ⌂ circle that goes back to the Welcome page */
+.stepper{padding-bottom:17px}
+.node.home{position:relative;overflow:visible}
+.node.home::after{content:"Start";position:absolute;top:calc(100% + 3px);left:0;font-family:var(--sans);font-size:.7rem;font-weight:700;line-height:1;color:var(--primary);white-space:nowrap;pointer-events:none}
+/* 1.9.0: Back/Next on the logo row (right), tools on the row below (left) */
+.hdr-top{flex-wrap:wrap;align-items:center}
+.hdr-top .navbtns{margin-left:auto;flex:none;align-items:center}
+.hdr .navbtns .btn{min-height:34px;padding:4px 16px;font-size:.88rem;line-height:1.2}
+.hdr-tools{display:flex;justify-content:flex-start}
+.hdr .hdr-tools .tools{margin:0;justify-content:flex-start;flex-wrap:wrap}
+/* Start page: full screen / new tab */
+.fsbox{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:18px}
+.fsbtn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--primary);border:2px solid #fff;border-radius:6px;padding:10px 20px;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer;min-height:44px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.fsbtn:hover{background:#eef3fd}
+.fsbtn:focus-visible{outline:3px solid #ffd54a;outline-offset:3px}
+.fsnote{color:#fff;font-size:.95rem}
+.fsov{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:3000}
+.fsdlg{background:#fff;border-radius:8px;max-width:520px;width:100%;padding:22px 24px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.fsdlg h2{margin:0 0 8px;font-family:var(--serif);color:var(--primary);font-size:1.35rem}
+.fsdlg p{margin:0 0 16px}
+.fsdlg .btnrow{display:flex;flex-wrap:wrap;gap:10px}
+.fsdlg .fsgo{display:inline-flex;align-items:center;gap:8px}
+
+.fsdlg h2{display:flex;align-items:center;gap:10px}
+.fsdlg .fsalert{flex:none;color:#b3261e}
+.mcline{display:block;margin-top:8px;font-weight:400}
+.mcbadge{display:inline-flex;align-items:center;gap:6px;background:#2e7d32;color:#fff;border-radius:4px;padding:4px 10px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.04em;vertical-align:middle;line-height:1.3;white-space:nowrap}
+.donegap{display:block;margin-top:.75em}
+/* keep Back/Next on the logo row: the title wraps first (phones show Back/Next in the bottom bar instead) */
+@media (min-width:621px){ .hdr-top{flex-wrap:nowrap} .hdr-title{flex:1 1 auto} }
+.hdr-chap .partsuf{white-space:nowrap}
+
 </style></head>
 <body><div id="app"><p style="padding:20px">Loading…</p></div>
 <script>
-window.FOM_SHELL = { version: '1.7.1', built: '2026-12-07', math: false, catalog: false, lesson: "FoM_Chapter 9_Part 1 v2.2", feedback: true };
+window.FOM_SHELL = { version: '1.9.0', built: '2026-12-14', math: false, catalog: false, lesson: "FoM_Chapter 9_Part 1 v2.3", feedback: true };
 </script>
 <script>
 /* Shell brand assets (shared by every lesson file) */
@@ -1448,6 +1521,48 @@ window.FoM = (function(){
   /* an example fraction for an input hint ("Type a fraction, such as 11/13."): never equal to the answer, so the hint can't give it away (Unreviewed #7) */
   function fracEx(ans, neg){ const pool = [[11,13],[13,17],[17,19],[19,23]]; const av = typeof ans === 'number' ? ans : (() => { const m = String(ans).replace(/[−–]/g,'-').match(/^(-?\d+)\/(\d+)$/); return m ? m[1]/m[2] : NaN; })();
     const f = pool.find(([a, b]) => Math.abs(a / b - Math.abs(av)) > 1e-9) || pool[0]; return (neg ? MINUS : '') + f[0] + '/' + f[1]; }
+  /* 1.8.0 (Review #83, #127): italic variables in a math string shown outside MathML (answer choices, work lines, labels).
+     Every lowercase letter in a short run (x, km, 3ab, pq) is a variable, italicized letter by letter; English words, words of four or more
+     letters, HTML tags, entities and screen-reader text are left alone. A letter right after an apostrophe is never italic
+     ("don’t" stays upright; in "t’s" only the t is italic). Replaces each lesson's own mv/iv helper. */
+  const MV_WORDS = new Set('a add ago aid aim air all am an and any are arm art as ask at ate bad bag be bed big bit box boy but buy by can car cup cut day did die do does dog don dry due each ear eat egg end era even eye fan far few fit fly for fun gas get god got guy had has hat her him his hit hot how ice if ill in is it its job key kid lay leg let lie lip lot low man map may me men mix mom my net new no nod nor not now nut odd of off oh oil old on one or our out own pay pen per pet pie pin pot put ran rat raw red row run sat saw say sea see set she sit six sky so son sum sun tax tea ten the tie to toe too top toy try two up us use van war was way we wet who why win won yes yet you zoo'.split(' '));   /* short English words that are never variables */
+  function mv(str){
+    return String(str).split(/(<span class="sr-only">[^<]*<\/span>|<[^>]+>|&[a-z]+;)/).map((seg, i) => i % 2 ? seg :
+      seg.replace(/(^|[^A-Za-z’'])([a-z]{1,3})(?![A-Za-z])/g, (m0, pre, run, off, all) => {
+        if (/[’']$/.test(pre)) return m0;                    /* right after an apostrophe: part of a word (don't, it's) */
+        if (run.length > 1 && /^[’'][a-z]/.test(all.slice(off + m0.length))) return m0;   /* before an apostrophe: a word (don’t) */
+        if (run.length > 1 && MV_WORDS.has(run)) return m0;        /* a short English word */
+        if (run.length === 1 && (run === 'a' || run === 'i') && /\s$/.test(pre || all.slice(0, off)) && /^\s+[a-z]{2,}/.test(all.slice(off + m0.length))) return m0; /* "a" as an article */
+        return pre + run.split('').map(c => `<i class="var">${c}</i>`).join(''); })).join('');
+  }
+  /* 1.8.0 (Review #86): number choices go in ascending order, so the right answer's letter depends on the distractors. around() makes
+     k evenly spaced choices with the answer at a random position (an even share of letters over versions), shifting so none falls below
+     o.min (default: no negatives unless the answer is negative). Returns the sorted list. o.step: spacing (default 1); o.pos forces a position. */
+  function around(R, ans, k, o){
+    o = o || {}; const step = o.step || 1, min = o.min !== undefined ? o.min : (ans < 0 ? -Infinity : 0);
+    let pos = o.pos !== undefined ? o.pos : Math.floor(R() * k) % k;
+    while (pos > 0 && ans - pos * step < min) pos--;
+    return Array.from({ length: k }, (_, i) => +(ans + (i - pos) * step).toFixed(10));
+  }
+  /* 1.8.0 (Review #98): two equations added or subtracted, set out as in the book (Ch 6, p. 241): the second equation has the sign on its
+     left (− puts one set of parentheses around the whole equation; + has none), a rule runs under it, and the result lines up on =.
+     eqsSum('5n + m = 17', '2n + m = 11', '3n = 6', { op:'−' }). The left sides line up on their left edge, like the book. */
+  function eqsSum(e1, e2, res, o){
+    o = o || {}; const op = o.op === '+' ? '+' : MINUS;
+    const sp = e => { const i = String(e).indexOf('='); return i < 0 ? [String(e), ''] : [String(e).slice(0, i).trim(), String(e).slice(i + 1).trim()]; };
+    const [a1, b1] = sp(e1), [a2, b2] = sp(e2), [ar, br] = sp(res), sub = op !== '+';
+    const row = (sg, l, r, cls, sub) => `<tr${cls ? ` class="${cls}"` : ''}><td class="es">${sg ? `<span class="m">${sg}</span>` : ''}${sub ? '<span class="eqp">(</span>' : ''}</td><td class="el"><span class="m">${l}</span></td><td class="eo"><span class="m">=</span></td><td class="er"><span class="m">${r}</span>${sub ? '<span class="eqp">)</span>' : ''}</td></tr>`;
+    const say = `${String(e1).replace(/<[^>]+>/g, '')}, ${sub ? 'minus' : 'plus'} ${String(e2).replace(/<[^>]+>/g, '')}, gives ${String(res).replace(/<[^>]+>/g, '')}`;
+    return `<table class="eqs eqs-left eqs-sum" role="presentation"><caption class="sr-only">${say}</caption>${row('', a1, b1)}${row(op, a2, b2, 'esub', sub)}${row('', ar, br, 'esum')}</table>`;
+  }
+  /* 1.8.0 (Review #123): a figure that builds up step by step. frames: [{ html, say }] (say: what changed, read to screen readers and
+     shown under the figure). The first frame shows at first; the button shows the next frame, then "Start over". No animation, so it
+     suits anyone who turns motion off; it works by keyboard and the change is announced. o.first: the button's first label. */
+  function stepFig(frames, o){
+    o = o || {};
+    const fr = frames.map((f, i) => `<div class="sfframe"${i ? ' hidden' : ''} data-say="${String(f.say || '').replace(/<[^>]+>/g, '').replace(/"/g, '&quot;')}">${f.html}</div>`).join('');
+    return `<div class="stepfig" data-at="0" data-first="${o.first || 'Show the steps'}">${fr}<p class="sfsay" aria-hidden="true">${frames[0].say || ''}</p><div class="btnrow sfrow"><button type="button" class="b2 sfbtn">${o.first || 'Show the steps'}</button></div></div>`;
+  }
   function fig(html, cap){ return `<div class="fig">${html}${cap ? `<div class="figcap">${cap}</div>` : ''}</div>`; }
 
   /* ---------- native MathML: convert simple HTML math spans (.m, .bigm, loose .frac/.rt) ---------- */
@@ -1465,7 +1580,10 @@ window.FoM = (function(){
     const re = /(\d[\d,]*(?:\.\d+)?|\.\d+)|([A-Za-zπθα-ω]+)|(\s+)|([^\sA-Za-z\d])/g; let m;
     while ((m = re.exec(str))){
       if (m[1]) out.push(tx('mn', m[1].replace(/,$/, '')) ), m[1].endsWith(',') && out.push(tx('mo', ','));
-      else if (m[2]){ const w = m[2]; if (isWord(w)) out.push(tx('mtext', ' ' + w + ' ')); else for (const ch of w) out.push(tx('mi', ch)); }
+      else if (m[2]){ const w = m[2], pv = str.slice(0, m.index).trim().slice(-1), nx = str.slice(m.index + w.length).trim().charAt(0);
+        /* 1.8.1: a two-letter run between operators (“= by”, “+ by −”) is a product of variables, not the word */
+        const between = w.length === 2 && /^[=+\u2212\-×÷(<>≤≥]?$/.test(pv) && (pv !== '' || (nx === '' && !/^(or|is|so|if|no|to|of)$/i.test(w))) && /^[+\u2212\-=)<>≤≥]?$/.test(nx);
+        if (isWord(w) && !between) out.push(tx('mtext', ' ' + w + ' ')); else for (const ch of w) out.push(tx('mi', ch)); }
       else if (m[3]) {}
       else { const c = m[4]; if (c === '√') throw new Bail(); const prev = out[out.length - 1]; const unary = (c === '−' || c === '-' || c === '+') && (!prev || (prev.tagName === 'mo' && !/^[)\]]$/.test(prev.textContent)));
         out.push(MO.includes(c) ? tx('mo', c, c === '(' || c === '[' ? { stretchy:'true', form:'prefix' } : c === ')' || c === ']' ? { stretchy:'true', form:'postfix' } : unary ? { form:'prefix', lspace:'0', rspace:'0' } : null) : tx('mtext', c)); }
@@ -1557,7 +1675,7 @@ window.FoM = (function(){
   function lesson(cfg){ Object.assign(COURSE, cfg); COURSE.lessons = COURSE.lessons || []; }
   function task(t){ if (COURSE.lessons.some(x => x.n === t.n)) throw new Error('FoM: two tasks have n:' + t.n); COURSE.lessons.push(t); }
   function final(f){ COURSE.final = f; }
-  return { lesson, task, final, mathify, MINUS, eqs, ifThen, v, fracEx, n, pn, sgn, signed, frac, mulberry, ri, pick, cyc, shuffle, distinct, T, term, expr, scale, nl, pv, area, colStatic, tiles, groups, hl, dist, fig, pf, isPrime, pfStr, tree, rt, fbar, dcross, mixed, hgrid };
+  return { lesson, task, final, mathify, MINUS, eqs, eqsSum, stepFig, mv, around, ifThen, v, fracEx, n, pn, sgn, signed, frac, mulberry, ri, pick, cyc, shuffle, distinct, T, term, expr, scale, nl, pv, area, colStatic, tiles, groups, hl, dist, fig, pf, isPrime, pfStr, tree, rt, fbar, dcross, mixed, hgrid };
 })();
 
 </script>
@@ -1629,12 +1747,12 @@ FoM.task({ n:1, unit:'a', skill:'Understand, Plan, Solve', type:'A', min:5, titl
   learn:`<p>Word problems are everywhere on the GMAT. Here's an example of a relatively straightforward problem:</p>
   <div class="ex">A steel rod 50 meters long is cut into two pieces. If one piece is 14 meters longer than the other, what is the length, in meters, of the shorter piece?<div class="mclist">(A) 10<br>(B) 18<br>(C) 32<br>(D) 36<br>(E) 40</div></div>
   <p>Use the <b>Understand–Plan–Solve</b> (UPS) process. First, Understand what's going on. Second, come up with a Plan. Third, Solve.</p>
-  <p><b>1. Understand.</b> Glance at the entire problem, including the answer choices: what form are they in? Next, what's the story? There are two good ways to read a word problem. You can read the whole story first, then go back through it and decide how to jot down the important information. Or you can read until you've understood one valuable piece of information, jot it down, and keep reading; when you reach the end, look back over your notes to add to them or rewrite them. Use whichever way works better for you.</p>
+  <p><b>1. Understand.</b> Glance at the entire problem, including the answer choices. What form are they in? Next, what's the story? There are two good ways to read a word problem. You can read the whole story first, then go back through it and decide how to jot down the important information. Or you can read until you've understood one valuable piece of information, jot it down, and keep reading; when you reach the end, look back over your notes to add to them or rewrite them. Use whichever way works better for you.</p>
   <p>Jotting means just getting the rough info down on your scratch paper. If you have to interrupt your reading to figure out <i>how</i> to write something down, don't write anything down yet—keep reading. The Plan stage is where you'll figure out how to organize everything, including possibly some additional jotting or manipulation of what you already wrote down.</p>
   <p>Here, there are two pieces of steel, a longer one and a shorter one, and they add up to 50 meters. One piece is 14 meters longer than the other: if you take the shorter piece and add 14, you get the longer piece. Finally, what do they want? Name that thing and write it down. They want the shorter piece. Call the longer piece ${V('L')} and the shorter piece $:</p>
   ${F.eqs([mv('L + $ = 50'), mv('$ + 14 = L'), mv('$ = ?')])}
   <div class="tip">Don't default to ${V('x')} and ${V('y')} for your variables. To minimize careless mistakes, choose variables that tell you what they represent in the problem. Avoid letters that look like numbers on scratch paper, such as O (it looks like 0), lowercase L (it looks like 1), and S (it looks like 5). Here, the shorter piece is written as $, a crossed S: it reminds you that you're solving for the shorter piece, and it can't be mistaken for a 5. (Don't use $ this way in a problem about money, where $ means dollars.)</div>
-  <p><b>2. Plan.</b> Reflect for a moment. Do you see any paths to get from what they gave you to what they want? The two pieces add up to 50, so the 30-something answers can't be the shorter piece. Is there some better way to organize the information, such as a table? Finally, choose a solution path: for example, solve an equation with variables, use estimation, or try real numbers. For this problem, you've got two equations with two variables, so substitute one equation into the other.</p>
+  <p><b>2. Plan.</b> Reflect for a moment. Do you see any paths to get from what they gave you to what they want? The two pieces add up to 50, so the 30-something answers can't be the shorter piece. Is there some better way to organize the information, such as a table? Finally, choose a solution path. For example, solve an equation with variables, use estimation, or try real numbers. For this problem, you've got two equations with two variables, so substitute one equation into the other.</p>
   <p><b>3. Solve.</b> Now that you've got a plan, go for it:</p>
   ${F.eqs([mv('($ + 14) + $ = 50'), mv('2$ + 14 = 50'), mv('2$ = 36'), mv('$ = 18')])}
   <p>The shorter one is 18, and this makes sense with your initial logic that the 30-something answers were too big. The correct answer is (B).</p>
@@ -1698,7 +1816,7 @@ FoM.task({ n:2, unit:'a', skill:'Multiplication relationships', type:'A', min:5,
       {t:mv(`One-third of ${b} → 3${b}`), bin:'n'},
       {t:mv(`${a.toUpperCase()} is 5 times the length of ${b.toUpperCase()} → ${a.toUpperCase()} = 5${b.toUpperCase()}`), bin:'y'},
       {t:mv(`The ratio of ${a} to ${b} → `) + mv(fr(a, b)), bin:'y'},
-      {t:mv(`${b} persons have ${a} coins each → total coins = ${a} + ${b}`), bin:'n'} ].map(x => Object.assign(x, { fb:'Logic it out with numbers: which quantity is greater, and what do you multiply to get it?' }));
+      {t:mv(`${b} persons have ${a} coins each → total coins = ${a} + ${b}`), bin:'n'} ].map(x => Object.assign(x, { fb:'Logic it out with numbers. Which quantity is greater, and what do you multiply to get it?' }));
     const [H, k, what] = v===0 ? [72, 5, 'buildings'] : F.pick(R,[[56, 3, 'poles'],[90, 4, 'towers'],[84, 6, 'posts']]);
     const m = H / (k + 1);
     const Mx = ['×','x','*',''].map(p => p + m);
@@ -1715,7 +1833,7 @@ FoM.task({ n:2, unit:'a', skill:'Multiplication relationships', type:'A', min:5,
           rows:[ {label:'Ratio', cells:[{given:k},{given:1},{ans:k+1, step:1, why:'Add the ratio parts to get the ratio total.', fb:`What is ${k} + 1?`}]},
                  {label:'× Unknown multiplier', cells:[{ans:Mx, show:'× '+m, step:3, why:'The unknown multiplier is the same in every column.'},{ans:Mx, show:'× '+m, step:4, why:'Use the same unknown multiplier here.'},{ans:Mx, show:'× '+m, step:2, why:`The actual total is ${H}. What times the ratio total, ${k+1}, gives ${H}?`, fb:`What is ${H} ÷ ${k+1}?`}]},
                  {label:'Actual', cells:[{ans:k*m, step:6, why:'Multiply the taller ratio part by the unknown multiplier.', fb:`What is ${k} × ${m}?`},{ans:m, step:5, why:'Multiply the shorter ratio part by the unknown multiplier.', fb:`What is 1 × ${m}?`},{given:H}]} ],
-          fb:'Is the given number a part or the total?', hint:'Start with the column that has two numbers: the Total column.',
+          fb:'Is the given number a part or the total?', hint:'Start with the column that has two numbers, the Total column.',
           sol:`The ratio total is ${k+1}, so the unknown multiplier is ${m}. The shorter one is ${m} feet tall, and the taller one is ${k*m} feet tall.` },
         { widget:'grid', prompt:`A rope ${R2.H} feet long is cut into two pieces, and the longer piece is ${R2.k} times the length of the shorter piece. Fill in the ratio box.`, corner:'', cols:['Longer','Shorter','Total'],
           rows:[ {label:'Ratio', cells:[{given:R2.k},{given:1},{ans:R2.k+1}]}, {label:'× Unknown multiplier', cells:[{ans:Mx2, show:'× '+m2},{ans:Mx2, show:'× '+m2},{ans:Mx2, show:'× '+m2}]}, {label:'Actual', cells:[{ans:R2.k*m2},{ans:m2},{given:R2.H}]} ],
@@ -1738,11 +1856,11 @@ FoM.task({ n:3, unit:'a', skill:'Averages', type:'A', min:5, title:'Average = Su
   ${F.eqs([`Average = ${fr('Sum','# of terms')}`])}
   <p>When a problem mentions a concept for which you have memorized a formula, immediately write down the “generic” form of that formula. Include units as well. The average is in donuts per day. <i>Per</i> means divided by:</p>
   ${F.eqs([`Average donuts per day = ${fr('Total donuts','Total days')}`, mv(`a = ${fr('d', 9)}`)])}
-  <p>Next, Plan. The total number of days is 9, but the problem didn't directly give you the total number of donuts, ${V('d')}. The first part and the second part add up to the whole 9 days: part + part = whole. The number of donuts sold in the first 5 days is still unknown; call that ${V('n')}. The problem gives another average here, so plug the information into its own average formula:</p>
+  <p>Next, Plan. The total number of days is 9, but the problem didn't directly give you the total number of donuts, ${V('d')}. The first part and the second part add up to the whole 9 days (part + part = whole). The number of donuts sold in the first 5 days is still unknown; call that ${V('n')}. The problem gives another average here, so plug the information into its own average formula:</p>
   ${F.eqs([mv(`80 = ${fr('n', 5)}`), mv('400 = n')])}
   <p>The shop sold 400 donuts in the first 5 days and 500 donuts in the next 4 days. Plug that total into your first average formula to find ${V('a')}:</p>
   ${F.eqs([mv('d = 400 + 500'), ['', '900'], mv(`a = ${fr(900, 9)}`), ['', '100']])}
-  <p>The average number of donuts sold per day over the entire 9-day period is 100. Turn unknowns into letters and turn relationships into equations. Observe how the equations hook together: you wanted the average (${V('a')}), but you needed the total number of donuts (${V('d')}) first, and before that you had to find the number of donuts for the first 5 days (${V('n')}).</p>
+  <p>The average number of donuts sold per day over the entire 9-day period is 100. Turn unknowns into letters and turn relationships into equations. Observe how the equations hook together. You wanted the average (${V('a')}), but you needed the total number of donuts (${V('d')}) first, and before that you had to find the number of donuts for the first 5 days (${V('n')}).</p>
   <table class="signs"><tr><th>Words</th><th>Math</th></tr>
   <tr><td>Average, arithmetic mean</td><td>${fr('Sum','# of terms')}</td></tr>
   <tr><td>The average of ${V('a')} and ${V('b')}</td><td>${mv(fr('a + b', 2))}</td></tr>
@@ -1791,7 +1909,7 @@ FoM.task({ n:4, unit:'a', skill:'Price and quantity', type:'A', min:5, title:'Ex
   <p>You can also logic this out: 7 shirts have a total price of $63, so 1 shirt has a price of $9, and 3 shirts have a total price of 3 × $9, or $27.</p>
   <p>Try a more complicated problem:</p>
   <div class="ex">Five apples and four bananas have a total price of $2.10, while three apples and two bananas have a total price of $1.20. If each apple has the same price, and if each banana has the same price, what is the total price of two apples?</div>
-  <p>Each total price is a whole made up of two parts: the price of the apples and the price of the bananas. Let ${PX('A')} be the price of one apple and ${PX('B')} the price of one banana. (Don't call the price of an apple just ${V('A')}; an apple doesn't equal $0.30, its price does.) For each total price you are given, write a separate equation. You are looking for 2${PX('A')}:</p>
+  <p>Each total price is a whole made up of two parts, the price of the apples and the price of the bananas. Let ${PX('A')} be the price of one apple and ${PX('B')} the price of one banana. (Don't call the price of an apple just ${V('A')}; an apple doesn't equal $0.30, its price does.) For each total price you are given, write a separate equation. You are looking for 2${PX('A')}:</p>
   ${F.eqs([`2.10 = 5${PX('A')} + 4${PX('B')}`, `1.20 = 3${PX('A')} + 2${PX('B')}`])}
   <p>This question only requires ${PX('A')}, so make sure that you're solving directly for ${PX('A')}. What do you need to do to get the ${PX('B')} terms to drop out? If you multiply the second equation by 2, then both equations will have 4${PX('B')}:</p>
   ${F.eqs([`2(1.20) = 2(3${PX('A')} + 2${PX('B')})`, `2.40 = 6${PX('A')} + 4${PX('B')}`])}
@@ -1830,7 +1948,7 @@ FoM.task({ n:4, unit:'a', skill:'Price and quantity', type:'A', min:5, title:'Ex
           { q:`Let ${PX(X)} be the price of one of the ${E.x} and ${PX(Y)} the price of one of the ${E.y}. Which equations match the two total prices?`, letters:true,
             choices:[{t:`${t1.toFixed(2)} = ${cf(a1,PX(X))} + ${b1}${PX(Y)} and ${t2.toFixed(2)} = ${cf(a2,PX(X))} + ${b2}${PX(Y)}`, ok:true},
                      {t:`${t1.toFixed(2)} = ${cf(a1,PX(Y))} + ${b1}${PX(X)} and ${t2.toFixed(2)} = ${cf(a2,PX(Y))} + ${b2}${PX(X)}`, fb:`Which price goes with the ${E.x}? Match each number to its item.`},
-                     {t:`${t1.toFixed(2)} = ${a1 + b1}${PX(X)} and ${t2.toFixed(2)} = ${a2 + b2}${PX(Y)}`, fb:'Each total price is made of two parts: the price of each kind of item times how many there are.'}],
+                     {t:`${t1.toFixed(2)} = ${a1 + b1}${PX(X)} and ${t2.toFixed(2)} = ${a2 + b2}${PX(Y)}`, fb:'Each total price is made of two parts. Each part is the price of each kind of item times how many there are.'}],
             line:`${t1.toFixed(2)} = ${cf(a1,PX(X))} + ${b1}${PX(Y)}<br>${t2.toFixed(2)} = ${cf(a2,PX(X))} + ${b2}${PX(Y)}` },
           { q:`You need only ${PX(X)}. To make the ${PX(Y)} terms drop out, multiply the second equation by…`, letters:true, choices:[2,3,4].map(k => k === E.k ? {t:String(k), ok:true} : {t:String(k), fb:`What number turns ${b2}${PX(Y)} into ${b1}${PX(Y)}?`}), line:`${E.k}(${t2.toFixed(2)}) = ${E.k*a2}${PX(X)} + ${E.k*b2}${PX(Y)}` },
           /* Round 4 #28: the doubled equation sits on top of the first one, as a column subtraction (as in the Learn It) */
@@ -1895,7 +2013,7 @@ const FQ0 = [
   { tests:['est-half'], build(R){ const T = F.pick(R,[50,80,64,90]); const opts = [T/2 - 7, T/2, T/2 + 5, T/2 + 12].sort((a, b) => a - b);
       return { type:'choice', q:`A board ${T} feet long is cut into two pieces of different lengths. Which could be the length, in feet, of the shorter piece?`, choices:opts.map(String), ans:0, explain:`If the pieces were the same length, each would be ${T/2} feet. The shorter piece is half minus a little, so it must be less than ${T/2}.` }; } },
   { tests:['tr-mult'], build(R){ const [a, b, k] = F.pick(R,[['m','p',2],['r','s',3],['A','B',4]]); const w = k === 2 ? 'twice' : k + ' times';
-      return { type:'choice', q:`Which equation means “${V(a)} is ${w} ${V(b)}”?`, ...mix(R, [mv(`${a} = ${k}${b}`), mv(`${k}${a} = ${b}`), mv(`${a} = ${b} + ${k}`)], 0), explain:`Logic it out: you multiply ${V(b)} by ${k} to get ${V(a)}, so the ${k} goes on the same side as ${V(b)}: ${mv(`${a} = ${k}${b}`)}.` }; } },
+      return { type:'choice', q:`Which equation means “${V(a)} is ${w} ${V(b)}”?`, ...mix(R, [mv(`${a} = ${k}${b}`), mv(`${k}${a} = ${b}`), mv(`${a} = ${b} + ${k}`)], 0), explain:`Logic it out. You multiply ${V(b)} by ${k} to get ${V(a)}, so the ${k} goes on the same side as ${V(b)}: ${mv(`${a} = ${k}${b}`)}.` }; } },
   { tests:['ratio-box','tr-mult'], build(R){ const [H, k] = F.pick(R,[[60,3],[72,5],[56,3],[90,4]]); const m = H/(k+1);
       return { type:'number', q:`Two trees have a combined height of ${H} feet, and the taller tree is ${k} times the height of the shorter tree. What is the height, in feet, of the shorter tree?`, ans:m, explain:`The ratio of taller to shorter is ${k} : 1, so the ratio total is ${k+1}. The unknown multiplier is ${H} ÷ ${k+1}, or ${m}, so the shorter tree is ${m} feet tall. (${H} is the total, not the taller tree.)` }; } },
   { tests:['avg'], build(R){ const xs = F.pick(R,[[12,15,20,25],[8,13,17,22],[30,34,41,47],[5,9,16,18]]); const s = xs.reduce((a, b) => a + b, 0);
@@ -1918,7 +2036,7 @@ const ALT = {
 1: { tests:['ups','tr-add'], build(R){ const [T, d] = F.pick(R,[[48,10],[70,16],[36,8],[100,22]]); const L = (T + d)/2;
       return { type:'number', q:`A cable ${T} meters long is cut into two pieces. One piece is ${d} meters longer than the other. What is the length, in meters, of the longer piece?`, ans:L, explain:mv(`Jot down: L + $ = ${T} and $ + ${d} = L. Substitute: $ + ${d} + $ = ${T}, so 2$ = ${T - d}, $ = ${(T - d)/2}, and L = ${L}.`) }; } },
   2: { tests:['est-half'], build(R){ const T = F.pick(R,[70,60,84,96]); const opts = [T/2 - 5, T/2 - 2, T/2, T/2 + 6];
-      return { type:'choice', q:`Ana and Ben have ${T} marbles in all, and Ana has more marbles than Ben. Which could be the number of marbles Ana has?`, choices:opts.map(String), ans:3, explain:`If they had the same number, each would have ${T/2}. Ana has more, so she has more than half: more than ${T/2}.` }; } },
+      return { type:'choice', q:`Ana and Ben have ${T} marbles in all, and Ana has more marbles than Ben. Which could be the number of marbles Ana has?`, choices:opts.map(String), ans:3, explain:`If they had the same number, each would have ${T/2}. Ana has more, so she has more than half, or more than ${T/2}.` }; } },
   4: { tests:['ratio-box','tr-mult'], build(R){ const [H, k] = F.pick(R,[[96,3],[150,4],[84,2],[105,6]]); const m = H/(k+1);
       return { type:'number', q:`Kim and Lee split a $${H} prize so that Kim gets ${k === 2 ? 'twice' : k + ' times'} as much as Lee. How many dollars does Kim get?`, pre:'$', ans:k*m, explain:`The ratio of Kim's share to Lee's share is ${k} : 1, so the ratio total is ${k+1}. The unknown multiplier is ${H} ÷ ${k+1}, or ${m}, so Kim gets ${k} × ${m}, or $${k*m}.` }; } },
   5: { tests:['avg'], build(R){ const [c, a] = F.pick(R,[[5,18],[4,23],[6,15],[8,12]]);
@@ -2053,7 +2171,9 @@ function keypad(input, onEnter, keys, noEnter){
     if (names[c]) b.setAttribute('aria-label', names[c]); k.append(b); });
   const del = btn('⌫','key',()=>{ backspaceAt(input); if (!coarse()) input.focus(); }); del.setAttribute('aria-label','Delete the character before the cursor'); k.append(del);
   if (!noEnter) k.append(btn('Submit','key enter',onEnter));
-  return k;
+  /* 1.8.0 (Review #73): the wrapper is a size container, so the keypad fits whatever box it is in: 10 keys a row, then 5, then fewer */
+  const wrap = el('div','kpwrap'); wrap.append(k);
+  return wrap;
 }
 
 /* CORE EXERCISE TYPES (any subject): steps, sequence, sort, merge, table, explore, grid */
@@ -2117,7 +2237,7 @@ W.steps = function(root, cfg, api){
         const b = btn(lab + c.t, 'choice', () => {
           if (busy || b.getAttribute('aria-disabled') === 'true') return;
           if (c.ok){ b.classList.add('right'); advance(c); }
-          else { b.classList.add('wrong'); b.setAttribute('aria-disabled','true'); b.setAttribute('aria-label', stripTags(lab + c.t) + ' (incorrect)'); api.error(c.fb || s.fb); }
+          else { b.classList.add('wrong'); b.setAttribute('aria-disabled','true'); b.setAttribute('aria-label', stripTags(lab + c.t) + ' (incorrect)'); api.error(c.fb || s.fb, c.hints); }   /* 1.8.1: a wrong choice can carry its own follow-up hints (c.hints) */
         });
         if (c.ok) b.dataset.ok = '1';
         b._c = c;
@@ -2301,7 +2421,9 @@ W.sort = function(root, cfg, api){
     if (!okBins(it).includes(b.id)){
       b.box.classList.add('flash'); setTimeout(()=>b.box.classList.remove('flash'), 600);
       sel = null; items.forEach(x => { if (x.chip){ x.chip.classList.remove('sel'); x.chip.setAttribute('aria-pressed','false'); } });
-      api.error(it.fb || (cfg.fb && cfg.fb(it, b)) || `${it.t} doesn't belong in “${b.t}”. Try again.`); return;
+      /* 1.8.1 (Review #143): it.fbBin[bin id] gives feedback for that wrong bin. An array gives a first message, and the rest come as follow-up hints */
+      const fbb = it.fbBin && it.fbBin[b.id], fb1 = Array.isArray(fbb) ? fbb[0] : fbb;
+      api.error(fb1 || it.fb || (cfg.fb && cfg.fb(it, b)) || `${it.t} doesn't belong in “${b.t}”. Try again.`, Array.isArray(fbb) ? fbb.slice(1) : undefined); return;
     }
     if (b.cap && b.n >= b.cap){ api.say('That spot is already filled. Try another spot.','info'); return; }
     put(it, b);
@@ -2773,7 +2895,7 @@ const KEY = (C.storageKey || 'fom') + '-shell3';
 const FS = [0.9, 1, 1.1, 1.2, 1.35];
 const PASS = 0.66;        /* an exercise passes at 66% of its points (Nov 18 decision) */
 const FINAL_PASS = 0.75;  /* the Final Challenge passes at 75% or more */
-const MIN_POINTS = 3, MAX_POINTS = 10;  /* points per exercise; the minimum can't be overridden, the maximum can (maxPoints on the exercise, approved by a person) */
+const MIN_POINTS = 3, MAX_POINTS = 10;  /* points per exercise; only SK can approve fewer (minPoints on the exercise, checked by tools/check.js); more needs a person's approval (maxPoints) */
 const SB = window.SHELL_BRAND || {};
 /* student feedback (Dec 7 decisions): on unless the lesson or the page turns it off (Review Tool previews do) */
 const FORMS = SB.forms || {}, FB_ON = !window.FOM_NO_FEEDBACK && (window.FOM_SHELL || {}).feedback !== false && C.feedback !== false;
@@ -2786,21 +2908,31 @@ const LOGO = C.logo || SB.logo || '', LOGO_LIGHT = C.logoLight || SB.logoLight |
 const BRAND = C.brand || '', CHAPTER = C.chapter || C.title || '', PARTL = C.partLabel || C.part || '';
 /* is this the last lesson of its chapter? lesson.js can say so with lastInChapter; otherwise "Lesson N of M" in partLabel decides */
 const LAST_IN_CH = C.lastInChapter !== undefined ? !!C.lastInChapter : (() => { const m = String(PARTL || C.title || '').match(/Lesson\s+(\d+)\s+of\s+(\d+)/i); return m ? +m[1] === +m[2] : true; })();
-const DONE_MSG = `Congrats, you’re done with this lesson! Click the ‘Mark Complete’ button on the bottom center of your study plan page to move on to ${LAST_IN_CH ? 'this chapter’s Post-Quiz' : 'the next lesson'}.`;
+/* 1.9.0: a lesson opened with "Open in New Tab" carries fomtab=1, so its pass message sends the student back to the study plan tab */
+const IN_NEW_TAB = /[?&]fomtab=1\b/.test(location.search);
+const NEXT_UP = LAST_IN_CH ? 'this chapter’s Post-Quiz' : 'the next lesson';
+const DONE_A = 'Congrats, you’re done with this lesson!';
+const DONE_B = IN_NEW_TAB
+  ? `Go back to your study plan and click the ‘Mark Complete’ button on the bottom center of the study plan page to move on to ${NEXT_UP}.`
+  : `Click the ‘Mark Complete’ button on the bottom center of your study plan page to move on to ${NEXT_UP}.`;
+const DONE_MSG = `${DONE_A} ${DONE_B}`;
+/* the study plan's Mark Complete button, drawn so students know what to look for */
+const MC_BADGE = `<span class="mcbadge" role="img" aria-label="The Mark Complete button: a green button with a check mark"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 10.3l2.6 2.6L14.2 7.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span aria-hidden="true">MARK COMPLETE</span></span>`;
+const DONE_HTML = `${DONE_A}<span class="donegap">${DONE_B}</span><span class="mcline">The button looks like this: ${MC_BADGE}</span>`;
 const S = { page: 0, rec: {}, visited: {}, last: 0, prefs: { fs: 1 }, final: null, fcur: null, cur: {}, cards: {}, salt: Date.now() % 100000, att: null };
 /* pages: welcome (unnumbered), one per exercise, optional cheat sheet, final challenge / results */
 const PAGES = [{ kind: 'welcome', title: 'Welcome', node: '⌂' }].concat(LS.map(L => ({ kind: 'lesson', L, title: L.title })));
 const pageOf = L => PAGES.findIndex(P => P.L === L);   /* displayed exercise number = index (welcome is 0) */
 /* flashcards: the front is a question or prompt (task.card or task.cardFront), the back is the key idea (row 53) */
 const CARDS = C.cards || LS.filter(L => L.takeaway).map(L => ({ k: `${WDC} ${pageOf(L)}`, t: L.title, q: L.card || L.cardFront || '', b: L.takeaway }));
-if (CARDS.length) PAGES.push({ kind: 'cards', title: 'Cheat sheet', node: '▤' });
-PAGES.push({ kind: 'final', title: C.final ? 'Final Challenge and results' : 'Your results', node: '★' });
+if (CARDS.length) PAGES.push({ kind: 'cards', title: 'Cheat Sheet', node: '▤' });
+PAGES.push({ kind: 'final', title: C.final ? 'Final Challenge and Results' : 'Your Results', node: '★' });
 PAGES.forEach((P, i) => { if (!P.node) P.node = String(i); });
 const NP = PAGES.length, NUM = NP - 1;
 const COUNTED = LS.length + (C.final ? 1 : 0);
 function R(L){ return S.rec[L.n] || (S.rec[L.n] = { done:false, passed:false, best:0, tries:0, time:0, nextV:1 }); }
-function save(){ try { localStorage.setItem(KEY, JSON.stringify({ v:3, rec:S.rec, visited:S.visited, last:S.last, prefs:S.prefs, final:S.final, fcur:S.fcur, fprev:S.fprev || null, cur:S.cur, cards:S.cards })); } catch(e){} }
-function load(){ try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d && d.v === 3){ S.rec = d.rec || {}; S.fprev = d.fprev || null; S.visited = d.visited || {}; S.last = d.last || 0; S.prefs = Object.assign(S.prefs, d.prefs || {}); S.final = d.final || null; S.fcur = d.fcur || null; S.cur = d.cur || {}; S.cards = d.cards || {}; return true; } } catch(e){} return false; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify({ v:3, rec:S.rec, visited:S.visited, last:S.last, prefs:S.prefs, final:S.final, fcur:S.fcur, fprev:S.fprev || null, cur:S.cur, cards:S.cards, lpos:S.lpos || {} })); } catch(e){} }
+function load(){ try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d && d.v === 3){ S.rec = d.rec || {}; S.lpos = d.lpos || {}; S.fprev = d.fprev || null; S.visited = d.visited || {}; S.last = d.last || 0; S.prefs = Object.assign(S.prefs, d.prefs || {}); S.final = d.final || null; S.fcur = d.fcur || null; S.cur = d.cur || {}; S.cards = d.cards || {}; return true; } } catch(e){} return false; }
 const hadSave = load();
 const passedN = () => LS.filter(L => passedNow(L)).length;
 const allPassed = () => passedN() === LS.length;
@@ -2841,20 +2973,21 @@ skip.addEventListener('click', e => { e.preventDefault(); main.focus(); });
 const hdr = el('header', 'hdr');
 hdr.innerHTML = `<div class="hdr-top">
   <div class="hdr-title">${LOGO ? `<img class="logo" src="${LOGO}" alt="${LOGO_ALT}">` : ''}<div><div class="eyebrow">${BRAND}</div><div class="hdr-chap">${CHAPTER}${PARTL ? `<span class="partsuf">${PARTL}</span>` : ''}</div></div><span class="sr-only" id="pgBadge"></span></div>
-  <div class="tools" role="toolbar" aria-label="Lesson tools">
+  <div class="navbtns"><button type="button" class="btn btn-secondary" id="backBtn">← Back</button><button type="button" class="btn" id="nextBtn">Next →</button></div>
+</div>
+<div class="hdr-tools"><div class="tools" role="toolbar" aria-label="Lesson tools">
     ${C.ebook ? `<a class="tool ebook" id="ebookBtn" href="${C.ebook}" target="_blank" rel="noopener">eBook Chapter<span class="sr-only"> (opens in a new tab)</span></a>` : ''}
-    <button type="button" class="tool" id="mapBtn" aria-expanded="false" aria-controls="mapDrawer">Chapter map</button>
+    <button type="button" class="tool" id="mapBtn" aria-expanded="false" aria-controls="mapDrawer">Exercise Map</button>
     ${C.glossary ? '<button type="button" class="tool" id="glBtn" aria-expanded="false" aria-controls="glDrawer">Glossary</button>' : ''}
     <button type="button" class="tool sz" id="szDown" aria-label="Smaller text" title="Smaller text">A<span aria-hidden="true">−</span></button>
     <button type="button" class="tool sz" id="szUp" aria-label="Larger text" title="Larger text">A<span aria-hidden="true">+</span></button>
     ${BUG_ON ? '<button type="button" class="tool bugtool" id="bugBtn" aria-expanded="false" aria-controls="bugDrawer" aria-label="Report a problem" title="Report a problem"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4.5 2.5v15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M5 3.2h9.6l-2.4 3.6 2.4 3.6H5z" fill="currentColor"/></svg></button>' : ''}
   </div>
-  <div class="navbtns"><button type="button" class="btn btn-secondary" id="backBtn">← Back</button><button type="button" class="btn" id="nextBtn">Next →</button></div>
 </div>
 <nav class="stepper" id="stepper" aria-label="${WDS}"></nav>
 <div class="pmeta"><span class="pbar" aria-hidden="true"><i id="pbarFill"></i></span><span id="pgPct"></span></div>`;
 const drawers = el('div');
-drawers.innerHTML = `<aside class="drawer" id="mapDrawer" aria-label="Chapter map" inert><header><h2>Chapter map</h2><button type="button" class="btn btn-secondary btn-small" data-close>Close</button></header><div class="dbody"><p class="dnote">${cap1(AN(WD))} is complete when you pass its Do It.${C.final ? ' Pass every ' + WD + ' to unlock the Final Challenge.' : ''}</p><div id="mapList"></div></div></aside>
+drawers.innerHTML = `<aside class="drawer" id="mapDrawer" aria-label="Exercise Map" inert><header><h2>Exercise Map</h2><button type="button" class="btn btn-secondary btn-small" data-close>Close</button></header><div class="dbody"><p class="dnote">${cap1(AN(WD))} is complete when you pass its Do It.${C.final ? ' You can take the Final Challenge whenever you like. If a try doesn’t pass, it opens again once you redo the ' + WDS + ' it lists.' : ''}</p><div id="mapList"></div></div></aside>
 ${C.glossary ? `<aside class="drawer" id="glDrawer" aria-label="Glossary" inert><header><h2>Glossary</h2><button type="button" class="btn btn-secondary btn-small" data-close>Close</button></header><div class="dbody"><input type="search" id="glSearch" placeholder="Search terms" aria-label="Search the glossary"><div id="glList"></div></div></aside>` : ''}
 ${BUG_ON ? `<aside class="drawer" id="bugDrawer" aria-label="Report a problem" inert><header><h2>Report a problem</h2><button type="button" class="btn btn-secondary btn-small" data-close>Close</button></header><div class="dbody"><form id="bugForm" novalidate><p class="dnote">Tell us what's wrong. We'll know which lesson and page you're on, so you only need to describe the problem. Reports are anonymous.</p><label for="bugTxt" class="bug-l">What's wrong?</label><textarea id="bugTxt" rows="7" maxlength="4000"></textarea><div class="btnrow"><button type="submit" class="btn" id="bugSend">Send report</button></div><p class="bug-msg" id="bugMsg" role="status"></p></form></div></aside>` : ''}`;
 const main = el('main'); main.id = 'main'; main.tabIndex = -1;
@@ -2866,6 +2999,17 @@ const $ = s => document.querySelector(s);
 document.addEventListener('focusin', e => { A11Y.doitActive = !!(e.target.closest && e.target.closest('.doit')); });
 const setH = () => document.documentElement.style.setProperty('--hdr', (getComputedStyle(hdr).position !== 'static' ? hdr.offsetHeight : 0) + 'px');
 setH(); if (window.ResizeObserver) new ResizeObserver(setH).observe(hdr); window.addEventListener('resize', setH);
+/* 1.8.0 (Review #80): Learn It and Do It stack when the lesson area (not the window) is narrower than the breakpoint. The breakpoint follows
+   the text size at half rate: 900 px × (1 + half of the increase above 100%), never below 900 px. Text size is the A+/A− setting times the
+   learner's own browser text size (the root is 100%, not 16px), so 110% gives 945 px, 120% 990 px and 135% about 1,060 px. html.stk carries
+   every rule that used to sit in @media (max-width:900px), so the layout switches as soon as A+ or A− is pressed. --fz is the same text-size
+   factor, for figures that scale with the text. */
+const STACK_PX = 900;
+function setStack(){ const root = document.documentElement, sc = (parseFloat(getComputedStyle(root).fontSize) || 16) / 16;
+  root.style.setProperty('--fz', String(sc));
+  const w = main.getBoundingClientRect().width || window.innerWidth, bp = STACK_PX * (1 + Math.max(0, sc - 1) / 2);
+  const now = w <= bp; if (now !== root.classList.contains('stk')){ root.classList.toggle('stk', now); setH(); } }
+setStack(); if (window.ResizeObserver) new ResizeObserver(setStack).observe(main); window.addEventListener('resize', setStack);
 /* math: native MathML, plus screen-reader text for anything left as HTML */
 function mathA11y(rootEl){
   rootEl.querySelectorAll('sup:not([data-a11y])').forEach(sp => {
@@ -2889,7 +3033,29 @@ function gluePunct(rootEl){
     const w = document.createElement('span'); w.className = 'nbp'; e.before(w); w.append(e, document.createTextNode(mt[0])); nx.nodeValue = nx.nodeValue.slice(mt[0].length);
   });
 }
-function mathPass(nd){ if (C.mathml !== false && F.mathify) F.mathify(nd); mathA11y(nd); gluePunct(nd); }
+/* 1.8.0 (Review #82): in a practice problem's question (Do It questions and prompts, Final Challenge questions), a question that ends in a
+   numeral, a variable or other math, a stand-alone capital letter (Car B, Nation X), a math symbol or a unit abbreviation gets a
+   nonbreaking space before its question mark. Elsewhere, an italic variable gets a hair of room before punctuation (in the CSS). */
+const STEM_SEL = '.q, .partq, .prompt, .fq-q, .exq, .givenswrap';
+const ABBR = /(?:^|[\s(])(?:km|cm|mm|kg|lb|lbs|oz|ft|yd|mi|mph|hr|hrs|min|sec|ml|mL|gal|qt|pt)\.?$/;
+function stemSpace(nd){
+  const roots = []; if (nd.matches && nd.matches(STEM_SEL)) roots.push(nd); if (nd.querySelectorAll) nd.querySelectorAll(STEM_SEL).forEach(x => roots.push(x));
+  roots.forEach(r => { const tw = document.createTreeWalker(r, NodeFilter.SHOW_TEXT); const list = []; while (tw.nextNode()) list.push(tw.currentNode);
+    list.forEach(t => { if (t.parentElement && t.parentElement.closest('math, .sr-only, button, .choice')) return;
+      const v = t.nodeValue; const qm = v.match(/^\?|(.)\?(?=\s*$|\s+[A-Z(])/); if (!qm) return;
+      if (qm[0] === '?' && qm.index === 0){ const prev = t.previousSibling || (t.parentElement && t.parentElement.classList.contains('nbp') ? null : null);
+        const pe = prev && prev.nodeType === 1 ? prev : null;
+        if (pe && (pe.matches('math, .m, i.var, .var, sup, sub') || pe.querySelector && pe.querySelector('math'))) t.nodeValue = '\u00a0' + v; return; }
+      const i = qm.index, before = v.slice(0, i + 1);
+      if (/[\d=+\u2212\u00d7\u00f7%°)\]<>≤≥]$/.test(before) || /(?:^|\s)[A-Z]$/.test(before) || ABBR.test(before)) t.nodeValue = before + '\u00a0' + v.slice(i + 1); }); });
+}
+/* 1.8.0 (Review #76): a labeled row that doesn't fit its box puts its label on a line of its own above the math, at any width */
+function fitLabels(root){ (root || app).querySelectorAll('table.eqs.eqs-lab').forEach(t => {
+  if (!t.isConnected || t.closest('.wline')) return; const box = t.parentElement; if (!box) return;
+  t.classList.remove('lab-stack'); if (t.scrollWidth > t.clientWidth + 2 || t.getBoundingClientRect().width > box.clientWidth + 2) t.classList.add('lab-stack'); }); }
+let fitT = null; const fitSoon = () => { clearTimeout(fitT); fitT = setTimeout(() => fitLabels(), 60); };
+window.addEventListener('resize', fitSoon);
+function mathPass(nd){ if (C.mathml !== false && F.mathify) F.mathify(nd); mathA11y(nd); gluePunct(nd); stemSpace(nd); fitSoon(); }
 let scrT = null;
 /* keep plain-text arithmetic like "12 ÷ 3 = 4" or "1 + 4 + 7 = 12" on one line: spaces next to operators
    between numbers become non-breaking (text outside tags only) */
@@ -2899,16 +3065,31 @@ function keepMath(html){
 }
 /* 1.7.1: Learn It data tables are wrapped (not restyled), so screen readers keep table semantics; the wrapper scrolls on narrow screens */
 function wrapTables(root){ root.querySelectorAll('table:not(.eqs):not(.pv)').forEach(t => { if (t.parentElement && t.parentElement.classList.contains('tblscroll')) return; if (t.closest('.ifthen-s')) return; const w = document.createElement('div'); w.className = 'tblscroll'; t.parentNode.insertBefore(w, t); w.appendChild(t); }); }
-function markScrollables(){ clearTimeout(scrT); scrT = setTimeout(() => { app.querySelectorAll('.fig, .nlwrap, .tablewrap, .tblscroll, .xview, .learnbody .ex, table.eqs').forEach(f => { const over = f.scrollWidth > f.clientWidth + 2; f.classList.toggle('isover', over); if (over){ f.tabIndex = 0; f.setAttribute('role','region'); f.setAttribute('aria-label', f.classList.contains('tblscroll') ? 'Scrollable table' : 'Scrollable figure'); } else if (f.hasAttribute('tabindex')){ f.removeAttribute('tabindex'); f.removeAttribute('role'); f.removeAttribute('aria-label'); } }); }, 50); }
+function markScrollables(){ clearTimeout(scrT); scrT = setTimeout(() => { app.querySelectorAll('.fig, .nlwrap, .tablewrap, .tblscroll, .xview, .learnbody .ex, table.eqs, .stepper, .shiftnum').forEach(f => {
+  /* 1.7.2: the stepper (9–10 Exercises at 320 px) and the decimal-point number also scroll sideways. They keep their own role and name
+     (nav "Exercises", the number's img label); only elements with none get role="region" and a "Scrollable …" label */
+  const over = f.scrollWidth > f.clientWidth + 2; f.classList.toggle('isover', over);
+  if (f.dataset.scrOwn === undefined) f.dataset.scrOwn = (f.hasAttribute('role') || f.hasAttribute('aria-label')) ? '1' : '';
+  const own = f.dataset.scrOwn === '1';
+  if (over){ f.tabIndex = 0; if (!own){ f.setAttribute('role','region'); f.setAttribute('aria-label', f.classList.contains('tblscroll') ? 'Scrollable table' : 'Scrollable figure'); } }
+  else if (f.hasAttribute('tabindex')){ f.removeAttribute('tabindex'); if (!own){ f.removeAttribute('role'); f.removeAttribute('aria-label'); } } }); }, 50); }
 window.addEventListener('resize', markScrollables);
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.stepfig .sfbtn'); if (!b) return;
+  const f = b.closest('.stepfig'), frames = [...f.querySelectorAll('.sfframe')], n = frames.length; let i = +(f.dataset.at || 0);
+  i = i >= n - 1 ? 0 : i + 1; f.dataset.at = i; frames.forEach((x, k) => { x.hidden = k !== i; });
+  const say = f.querySelector('.sfsay'); const txt = frames[i].dataset.say || ''; if (say) say.textContent = txt;
+  b.textContent = i >= n - 1 ? 'Start over' : (i === 0 ? (f.dataset.first || 'Show the steps') : 'Next step'); announce(txt); markScrollables(); });
 new MutationObserver(muts => { const seen = new Set(); for (const m of muts) m.addedNodes.forEach(nd => { const r = nd.nodeType === 1 ? nd : nd.parentElement; if (r && !seen.has(r) && r.isConnected && !(r.closest && r.closest('math'))){ seen.add(r); mathPass(r); } }); markScrollables(); }).observe(app, { childList:true, subtree:true });
 
 /* ---------- header: stepper, progress, text size, drawers ---------- */
 const stepper = $('#stepper');
-stepper.innerHTML = PAGES.map((P, i) => `${i ? `<span class="link" data-l="${i}"><i></i></span>` : ''}<button type="button" class="node${P.kind !== 'lesson' ? ' sym' : ''}" data-i="${i}"></button>`).join('');
+stepper.innerHTML = PAGES.map((P, i) => `${i ? `<span class="link" data-l="${i}"><i></i></span>` : ''}<button type="button" class="node${P.kind !== 'lesson' ? ' sym' : ''}${i ? '' : ' home'}" data-i="${i}"></button>`).join('');
 stepper.addEventListener('click', e => { const b = e.target.closest('.node'); if (b) go(+b.dataset.i); });
 const pageLabel = i => { const P = PAGES[i]; return P.kind === 'lesson' ? `${WDC} ${i}: ${P.title}` : P.title; };
-const posLabel = i => i === 0 ? 'Welcome' : `${WDC} ${i} of ${NUM}: ${pageLabel(i)}`;
+/* 1.8.1: Exercise pages say "Exercise 5 of 10: title"; the Cheat Sheet and Final Challenge are named, not counted as Exercises */
+const posLabel = i => i === 0 ? 'Start (Welcome page)' : PAGES[i].kind === 'lesson' ? `${WDC} ${i} of ${LS.length}: ${PAGES[i].title}` : PAGES[i].title;
+/* 1.8.1: Back and Next say where they go ("← Start", "← Exercise 4", "Exercise 6 →", "Cheat Sheet →") */
+const navName = i => i === 0 ? 'Start' : PAGES[i].kind === 'lesson' ? `${WDC} ${i}` : PAGES[i].kind === 'final' ? (C.final ? 'Final Challenge' : 'Results') : PAGES[i].title;
 function refresh(){
   const d = doneCount(), pct = Math.round(100 * d / COUNTED);
   stepper.querySelectorAll('.node').forEach((b, i) => {
@@ -2918,21 +3099,23 @@ function refresh(){
     const lk = PAGES[i].kind === 'final' && finalLocked();
     b.classList.toggle('locked', lk);
     b.setAttribute('aria-label', `${posLabel(i)}${dn ? ', complete' : lk ? ', locked until every ' + WD + ' is passed' : S.visited[i] && i ? ', visited' : ''}`);
-    b.title = pageLabel(i);
+    b.title = i ? pageLabel(i) : 'Start (Welcome page)';
     if (cur) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
   });
   stepper.querySelectorAll('.link').forEach(l => l.classList.toggle('on', pageDone(+l.dataset.l - 1) || (+l.dataset.l - 1 === 0 && S.visited[1])));
-  $('#pgBadge').textContent = S.page ? `${WDC} ${S.page} of ${NUM}` : '';
+  $('#pgBadge').textContent = S.page ? (PAGES[S.page].kind === 'lesson' ? `${WDC} ${S.page} of ${LS.length}` : PAGES[S.page].title) : '';
   $('#pgPct').textContent = `${pct}% complete`;
   $('#pbarFill').style.width = pct + '%';
-  ['backBtn','backBtn2'].forEach(id => { $('#' + id).disabled = S.page === 0; });
-  ['nextBtn','nextBtn2'].forEach(id => { $('#' + id).disabled = S.page === NP - 1; });
+  ['backBtn','backBtn2'].forEach(id => { const b = $('#' + id), at = S.page === 0; b.disabled = at; b.textContent = at ? '← Back' : `← ${navName(S.page - 1)}`;
+    if (at) b.removeAttribute('aria-label'); else b.setAttribute('aria-label', `Back to ${navName(S.page - 1)}`); });
+  ['nextBtn','nextBtn2'].forEach(id => { const b = $('#' + id), at = S.page === NP - 1; b.disabled = at; b.textContent = at ? 'Next →' : `${navName(S.page + 1)} →`;
+    if (at) b.removeAttribute('aria-label'); else b.setAttribute('aria-label', `Next: ${navName(S.page + 1)}`); });
   if ($('#mapDrawer').classList.contains('open')) buildMap();
   const cn = stepper.querySelector('.node.current'); if (cn && stepper.scrollWidth > stepper.clientWidth + 2){ const l = cn.offsetLeft - stepper.offsetLeft - stepper.clientWidth / 2 + cn.offsetWidth / 2; stepper.scrollLeft = Math.max(0, l); }
 }
 ['backBtn','backBtn2'].forEach(id => $('#' + id).addEventListener('click', () => go(S.page - 1)));
 ['nextBtn','nextBtn2'].forEach(id => $('#' + id).addEventListener('click', () => go(S.page + 1)));
-function setFs(dlt){ let i = FS.indexOf(S.prefs.fs); if (i < 0) i = 1; i = Math.max(0, Math.min(FS.length - 1, i + dlt)); S.prefs.fs = FS[i]; document.documentElement.style.setProperty('--fs', S.prefs.fs); save(); announce(`Text size ${Math.round(S.prefs.fs * 100)} percent`); setH(); }
+function setFs(dlt){ let i = FS.indexOf(S.prefs.fs); if (i < 0) i = 1; i = Math.max(0, Math.min(FS.length - 1, i + dlt)); S.prefs.fs = FS[i]; document.documentElement.style.setProperty('--fs', S.prefs.fs); save(); announce(`Text size ${Math.round(S.prefs.fs * 100)} percent`); setStack(); setH(); }
 $('#szUp').addEventListener('click', () => setFs(1)); $('#szDown').addEventListener('click', () => setFs(-1));
 let opener = null;
 function closeDrawers(restore){ const was = document.querySelector('.drawer.open'); document.querySelectorAll('.drawer').forEach(d => { d.classList.remove('open'); d.setAttribute('inert', ''); });
@@ -2947,9 +3130,12 @@ if (C.glossary){ $('#glBtn').addEventListener('click', () => toggleDrawer('glDra
 document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closeDrawers()));
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && document.querySelector('.drawer.open')){ closeDrawers(); return; }
-  if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.target.isContentEditable || document.querySelector('.drawer.open') || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-  if (e.key === 'ArrowRight' && S.page < NP - 1){ e.preventDefault(); go(S.page + 1); }
-  if (e.key === 'ArrowLeft' && S.page > 0){ e.preventDefault(); go(S.page - 1); }
+  /* 1.8.1: the arrow keys turn pages only while keyboard focus is on the row of circles, so they never fire while someone is reading,
+     scrolling a table or answering (and never clash with screen-reader keys); focus stays on the circle for the new page */
+  if (!(e.target.closest && e.target.closest('#stepper')) || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const to = e.key === 'ArrowRight' ? S.page + 1 : e.key === 'ArrowLeft' ? S.page - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? NP - 1 : null;
+  if (to === null || to < 0 || to > NP - 1 || to === S.page) return; e.preventDefault(); go(to);
+  setTimeout(() => { const cn = stepper.querySelector('.node.current'); if (cn) cn.focus({ preventScroll:true }); }, 0);
 });
 function buildMap(){
   const nx = nextTodo();
@@ -2971,8 +3157,33 @@ function buildGlossary(){
 /* ---------- navigation ---------- */
 const baseTitle = document.title;
 let firstLoad = true;
+/* 1.9.0: "Make Full Screen" when the page may go full screen, "Open in New Tab" when it sits in a frame that can't; nothing when
+   neither applies (the lesson already fills its own tab). Students who leave the Start page without using it are asked once per visit. */
+const FSMODE = (() => { const force = (location.search.match(/[?&]fsmode=(fs|tab)/) || [])[1]; if (force) return force; let framed = false; try { framed = window.self !== window.top; } catch (e){ framed = true; }
+  if (document.fullscreenEnabled || document.webkitFullscreenEnabled) return 'fs'; return framed ? 'tab' : null; })();
+const FSLABEL = FSMODE === 'fs' ? 'Make Full Screen' : 'Open in New Tab';
+const isFull = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+let fsUsed = false; try { fsUsed = sessionStorage.getItem('fom-fs-asked') === '1'; } catch (e){}
+function fsAct(){ fsUsed = true; try { sessionStorage.setItem('fom-fs-asked', '1'); } catch (e){}
+  if (FSMODE === 'fs'){ const d = document.documentElement; (d.requestFullscreen || d.webkitRequestFullscreen).call(d); }
+  else { const u = location.href.split('#')[0]; window.open(u + (u.includes('?') ? '&' : '?') + 'fomtab=1', '_blank', 'noopener'); } }
+const FS_ICON = FSMODE === 'fs' ? '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
+  : '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M11 3h6v6M17 3l-8 8M8 4H4v12h12v-4" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+function fsAsk(then){
+  const ov = el('div', 'fsov'); ov.innerHTML = `<div class="fsdlg" role="dialog" aria-modal="true" aria-labelledby="fsT" aria-describedby="fsD">
+    <h2 id="fsT"><svg class="fsalert" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6.5v7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.5" fill="currentColor"/></svg>${FSMODE === 'fs' ? 'This lesson works best full screen' : 'This lesson works best in its own tab'}</h2>
+    <p id="fsD">${FSMODE === 'fs' ? 'Full screen gives the Learn It and the Do It more room, so there’s less scrolling. Press Esc any time to leave full screen.' : 'Opening the lesson in its own tab gives the Learn It and the Do It more room, so there’s less scrolling.'}</p>
+    <div class="btnrow"><button type="button" class="btn fsgo">${FS_ICON} ${FSLABEL}</button><button type="button" class="btn btn-secondary fsno">Continue without ${FSMODE === 'fs' ? 'full screen' : 'a new tab'}</button></div></div>`;
+  document.body.append(ov); const prev = document.activeElement, bts = [...ov.querySelectorAll('button')];
+  const close = () => { ov.remove(); if (prev && prev.focus) prev.focus(); };
+  ov.querySelector('.fsgo').addEventListener('click', () => { fsAct(); close(); if (FSMODE === 'fs') then(); });
+  ov.querySelector('.fsno').addEventListener('click', () => { fsUsed = true; try { sessionStorage.setItem('fom-fs-asked', '1'); } catch (e){} close(); then(); });
+  ov.addEventListener('keydown', e => { if (e.key === 'Escape'){ e.preventDefault(); close(); } else if (e.key === 'Tab'){ const k = bts.indexOf(document.activeElement); e.preventDefault(); bts[(k + (e.shiftKey ? bts.length - 1 : 1)) % bts.length].focus(); } });
+  bts[0].focus();
+}
 function go(i){
   i = Math.max(0, Math.min(NP - 1, i));
+  if (!firstLoad && S.page === 0 && i !== 0 && FSMODE && !fsUsed && !isFull()){ fsAsk(() => go(i)); return; }
   if (S.att) S.att.dead = true;
   S.page = i; S.visited[i] = true; S.last = i;
   const P = PAGES[i];
@@ -3009,7 +3220,7 @@ function renderWelcome(){
     const sr = `${P.kind === 'lesson' ? WDC + ' ' + i + ': ' : ''}${P.title}${dn ? ', passed' : ''}${lock ? ', locked until you redo and pass the ' + WDS + ' on your list' : ''}`;
     return `<li class="tile2 tk-${P.kind}${dn ? ' done' : ''}${lock ? ' locked' : ''}"><button type="button" class="tilebtn" data-go="${i}"${lock ? ' aria-disabled="true"' : ''} aria-label="${sr.replace(/"/g, '&quot;')}"><span class="tnum" aria-hidden="true">${dn ? '✓' : lock ? '🔒︎' : P.kind === 'lesson' ? i : P.node}</span><span class="tbody" aria-hidden="true"><span class="ttl">${P.title}</span><span class="tmeta">${mins ? minTxt(mins) : ''}${label ? `<span class="tlab">${label}</span>` : ''}</span>${lock ? `<span class="tlock">Redo and pass the ${WDS} on your list to take it again</span>` : ''}</span></button></li>`;
   }).join('');
-  wrap.innerHTML = `<div class="hero-band">${LOGO_LIGHT ? `<img class="hero-logo" src="${LOGO_LIGHT}" alt="${LOGO_ALT}">` : ''}<h1>${C.heroTitle || CHAPTER}</h1><div class="time-pill">Expected time: about ${Math.round(total / 5) * 5} minutes</div></div>
+  wrap.innerHTML = `<div class="hero-band">${LOGO_LIGHT ? `<img class="hero-logo" src="${LOGO_LIGHT}" alt="${LOGO_ALT}">` : ''}<h1>${C.heroTitle || CHAPTER}</h1><div class="time-pill">Expected time: about ${Math.round(total / 5) * 5} minutes</div>${FSMODE && !isFull() ? `<div class="fsbox"><button type="button" class="fsbtn" id="fsBtn">${FS_ICON}<span>${FSLABEL}</span></button><span class="fsnote"><b>Recommended: give yourself more room to learn.</b></span></div>` : ''}</div>
   <div class="hero"><div id="resumeBox"></div>${C.intro || ''}
   <h2 class="hsub">What's coming</h2>
   <ol class="tiles2">${tiles}</ol>
@@ -3033,6 +3244,7 @@ function renderWelcome(){
   </ul>
   <button type="button" class="btn btn-big" id="startBtn">${d ? `Continue at ${pageLabel(resume)}` : 'Start →'}</button></div>`;
   main.append(wrap);
+  { const fb = wrap.querySelector('#fsBtn'); if (fb) fb.addEventListener('click', () => { fsAct(); const bx = fb.closest('.fsbox'); if (FSMODE === 'fs' && bx) bx.remove(); else if (bx) bx.querySelector('.fsnote').textContent = 'The lesson opened in a new tab. You can close this one.'; }); }
   wrap.querySelectorAll('.tilebtn').forEach(b => b.addEventListener('click', () => {
     const i = +b.dataset.go;
     if (b.getAttribute('aria-disabled') === 'true'){ const t = b.querySelector('.tlock'); if (t){ t.textContent = unlockTxt(); t.classList.add('said'); } announce(unlockTxt()); return; }
@@ -3101,6 +3313,75 @@ function normalize(cfg){
   return Object.assign({}, cfg, { parts, _norm:true, _tops:N });
 }
 const pointsOf = cfg => { const c = normalize(cfg); return c.widget === 'sequence' ? c.parts.filter(p => !p._ref).reduce((t, p) => t + weightOf(p), 0) : weightOf(c); };
+/* 1.8.0 (Review #86): in a lettered list that isn't all numbers (numbers stay in ascending order), the shell picks the right answer's
+   position at random for each new version. The draw leans toward positions this student has seen less often for that question
+   (weight 1 + how far each position is behind the most-used one), so the letters even out over many versions, but every letter is
+   always possible and there is no pattern to learn. The same version keeps its position (after a reload, for example).
+   keepOrder:true, branch choices and lists with more than one right answer are left as written. */
+const strKey = s => { let h = 2166136261; for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+/* the value of a choice that is a plain number, a percent or a simple fraction (F.frac), or NaN */
+const choiceVal = h => { let x = String(h && h.t !== undefined ? h.t : h).replace(/<span class="sr-only">[^<]*<\/span>/g, '');
+  if (/<sup|<sub|<math|class="rt|√/.test(x)) return NaN;
+  x = x.replace(/<span class="frac"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g, '($1/$2)');
+  x = stripTags(x).replace(/[−–]/g, '-').replace(/,/g, '').replace(/\s+/g, '').replace(/%$/, '');
+  let m = x.match(/^(-?)\(?(-?\d*\.?\d+)\/(\d*\.?\d+)\)?$/); if (m) return (m[1] ? -1 : 1) * (+m[2] / +m[3]);
+  return /^-?\d*\.?\d+$/.test(x) ? +x : NaN; };
+const isNumChoice = c => !isNaN(choiceVal(c));
+const allNum = list => list.every(isNumChoice) && new Set(list.map(c => /%\s*$/.test(stripTags(String(c && c.t !== undefined ? c.t : c))))).size === 1;
+/* lists that keep their order: numbers (ascending), I–IV, >/</=, and ranges ("9 and 10", "Between 1/2 and 1"); and choices that stay put */
+const ORDERED = list => { const t = list.map(c => stripTags(String(c && c.t !== undefined ? c.t : c)).trim());
+  return allNum(list) || t.every(x => /^(I|II|III|IV)( and (I|II|III|IV))?$/.test(x)) || t.every(x => /^(>|<|=|≥|≤|&gt;|&lt;)$/.test(x))
+    || t.every(x => /^(between|greater than|less than|more than|at least|at most)\b/i.test(x)) || t.every(x => /^[−\-]?[\d.,]+ and [−\-]?[\d.,]+$/.test(x)); };
+const FIXED_CH = x => /^(they are equal|the two are equal|neither|both|none of these|all of these|it depends|cannot be determined|not enough information)/i.test(stripTags(String(x && x.t !== undefined ? x.t : x)).trim());
+/* put the right answer at position pos among the choices that may move; returns the new list */
+/* 1.8.3 (Dec 14 rule): number choices are normally in increasing or decreasing order. When the question asks for the least, greatest,
+   smallest or largest and the right answer is the least or greatest choice, or (in the Final Challenge) the right answer is the least or
+   greatest choice in every version ("Which is NOT a possible value…"), order would give the answer away, so the choices are put in no
+   order at all: neither increasing nor decreasing. */
+const SUPERLATIVE = /\b(least|greatest|smallest|largest|lowest|highest|minimum|maximum|fewest)\b/i;
+const giveaway = (qText, list, right, always) => { if (!allNum(list) || list.length < 3) return false; if (!always && !SUPERLATIVE.test(stripTags(String(qText || '')))) return false;
+  const v = list.map(choiceVal), rv = choiceVal(right); return rv === Math.min(...v) || rv === Math.max(...v); };
+function unorder(list, right, pos, rnd){
+  const others = F.shuffle(list.filter((c, i) => i !== right), rnd); const out = others.slice(); out.splice(Math.min(pos, out.length), 0, list[right]);
+  const v = out.map(choiceVal), mono = v.every((x, i) => !i || x >= v[i - 1]) || v.every((x, i) => !i || x <= v[i - 1]);
+  if (mono){ const a = out.findIndex(c => c !== list[right]), b = out.findIndex((c, i) => i > a && c !== list[right]); [out[a], out[b]] = [out[b], out[a]]; }
+  return out; }
+function placeAt(list, right, pos){
+  const mov = list.map((c, i) => i).filter(i => !FIXED_CH(list[i])); if (!mov.includes(right) || mov.length < 2) return list;
+  const others = mov.filter(i => i !== right), slots = mov.slice(), out = list.slice(); const order = others.slice(); order.splice(Math.min(pos, others.length), 0, right);
+  slots.forEach((sl, k) => { out[sl] = list[order[k]]; }); return out; }
+function balanceLetters(cfg, v, n){
+  let qi = 0;
+  /* one record per question (S.lpos): how often each letter has held the right answer for this learner */
+  const recOf = (o, k) => { const key = `${C.storageKey || ''}|${n}|${qi}|${stripTags(String(o.q || '')).replace(/[\d\u2212.,]+/g, '#')}`;
+    const lp = S.lpos || (S.lpos = {}), hk = strKey(key).toString(36);
+    let rec = lp[hk]; if (!rec || !Array.isArray(rec.n) || rec.n.length !== k) rec = lp[hk] = { n: Array(k).fill(0), v: null, pos: 0 }; return rec; };
+  const weighted = rec => { const k = rec.n.length, mx = Math.max(...rec.n), w = rec.n.map(x => 1 + mx - x), tot = w.reduce((a2, b2) => a2 + b2, 0);
+    let r = Math.random() * tot, pk = 0; while (pk < k - 1 && r >= w[pk]){ r -= w[pk]; pk++; } return pk; };
+  const walk = o => { if (!o || typeof o !== 'object') return; if (Array.isArray(o)){ o.forEach(walk); return; }
+    if (o.letters && Array.isArray(o.choices) && o.choices.length > 1 && !o.keepOrder && !o._balanced){
+      const ok = o.choices.filter(c => c.ok); qi++;
+      if (allNum(o.choices) && !o.choices.some(c => c.branch)){
+        /* 1.8.1 (Review #86): numbers go in ascending order, or descending when that letter has had the right answer less often for this
+           learner. If both letters have had it more often than the others, the right answer goes to the least-used letter instead. */
+        const asc = o.choices.slice().sort((p, q) => choiceVal(p) - choiceVal(q)), k = asc.length;
+        if (ok.length !== 1){ o.choices = asc; o._balanced = true; }
+        else if (giveaway(o.q, o.choices, ok[0])){ const rec = recOf(o, k); if (rec.v !== v){ rec.pos = weighted(rec); rec.n[rec.pos]++; rec.v = v; rec.ord = 'u'; }
+          o.choices = unorder(o.choices, o.choices.indexOf(ok[0]), rec.pos, F.mulberry(strKey(`${n}|${qi}|${v}|u`))); o._balanced = true; }
+        else { const rec = recOf(o, k);
+          if (rec.v !== v){ const pa = asc.indexOf(ok[0]), pd = k - 1 - pa, mn = Math.min(...rec.n);
+            let ord = 'a', pos = pa;
+            if (rec.n[pd] < rec.n[pa]) { ord = 'd'; pos = pd; }
+            if (rec.n[pos] > mn + 1){ ord = 'r'; pos = weighted(rec); }
+            rec.pos = pos; rec.ord = ord; rec.n[pos]++; rec.v = v; }
+          o.choices = rec.ord === 'd' ? asc.slice().reverse() : rec.ord === 'r' ? placeAt(asc, asc.indexOf(ok[0]), rec.pos) : asc; o._balanced = true; } }
+      else if (ok.length === 1 && !o.choices.some(c => c.branch) && (o.choices.length < 3 || !ORDERED(o.choices))){   /* a two-choice list (Less than / Greater than) is swapped too, so its answer isn't always the same letter */
+        const k = Math.max(1, o.choices.filter(c => !FIXED_CH(c)).length), rec = recOf(o, k);
+        if (rec.v !== v){ rec.pos = weighted(rec); rec.n[rec.pos]++; rec.v = v; }
+        const mov = o.choices.filter(c => !FIXED_CH(c)).length; o.choices = placeAt(o.choices, o.choices.indexOf(ok[0]), rec.pos % Math.max(1, mov)); o._balanced = true; } }
+    Object.keys(o).forEach(kk => { if (kk !== 'choices') walk(o[kk]); }); };
+  walk(cfg);
+}
 function newAttempt(opts){
   if (S.att && opts.mode !== 'drill') S.att.dead = true;
   const a = Object.assign({ errors:0, hints:0, hintIdx:0, partErrors:0, partShown:false, partEndShown:false, shown:false, finished:false, solving:false, stepOnly:false, revealing:false, parts:[], t0:Date.now() }, opts);
@@ -3109,7 +3390,7 @@ function newAttempt(opts){
 }
 function mount(a){
   const ui = a.ui;
-  const cfg = normalize(a.build()); a.cfg = cfg;
+  const cfg = normalize(a.build()); a.cfg = cfg; balanceLetters(cfg, a.v || 0, a.L ? a.L.n : 0);
   const missing = [cfg.widget].concat((cfg.parts || []).map(p => p.widget)).filter(w => !W[w]);
   if (missing.length) throw new Error('FoM: unknown exercise type "' + missing[0] + '". Check the spelling, or add math:true to lesson.json if it is a math exercise type.');
   Object.assign(a, { errors:0, hintIdx:0, partErrors:0, partShown:false, partShows:0, partEndShown:false, finished:false, parts:[], t0:Date.now(), lastErr:null });
@@ -3150,16 +3431,16 @@ function makeApi(a){
   return {
     say(msg, kind){ sayA(a, msg, kind); },
     /* a wrong answer: one short line; the Hint button appears; nothing that reveals the answer */
-    error(msg){
+    error(msg, more){
       if (a.dead || a.finished || a.solving) return;
-      a.errors++; a.partErrors++; a.lastErr = typeof msg === 'string' && msg.trim() ? msg : null;
+      a.errors++; a.partErrors++; a.lastErr = typeof msg === 'string' && msg.trim() ? msg : null; a.lastMore = Array.isArray(more) ? more.filter(Boolean) : null;
       a.hintIdx = 0; clearHint(a);
       a.ui.fb.innerHTML = '<div class="msg wrong" role="status"><b>Not quite.</b> Select Hint for help.</div>';
       renderCtrls(a);
       announce('Not quite. Select Hint for help.');
     },
     /* a correct step: the "Not quite" line and any open hint go away (rows 4, 98) */
-    right(){ if (a.dead || a.finished) return; if (a.ui.fb.querySelector('.wrong')) a.ui.fb.innerHTML = ''; clearHint(a); a.hintIdx = 0; a.lastErr = null; if (!a.solving) renderCtrls(a); },
+    right(){ if (a.dead || a.finished) return; if (a.ui.fb.querySelector('.wrong')) a.ui.fb.innerHTML = ''; clearHint(a); a.hintIdx = 0; a.lastErr = null; a.lastMore = null; if (!a.solving) renderCtrls(a); },
     partChange(){
       if (a.dead || a.finished) return;
       recordPart(a); a.partErrors = 0; a.partShown = false; a.partShows = 0; a.partEndShown = false; a.hintIdx = 0; a.lastErr = null;
@@ -3176,6 +3457,8 @@ function hintsOf(a){
   const list = h ? [].concat(h).filter(Boolean) : [];
   /* the first hint speaks to the mistake just made, when the exercise gives one (row 103) */
   if (a.lastErr && !list.some(x => stripTags(x) === stripTags(a.lastErr))) list.unshift(a.lastErr);
+  /* 1.8.1: hints that belong to the wrong choice just picked come next, before the part's general hints */
+  if (a.lastErr && a.lastMore && a.lastMore.length){ const at = list.indexOf(a.lastErr) + 1; list.splice(at, 0, ...a.lastMore.filter(x => !list.includes(x))); }
   /* every hint after the first must say something new: drop any hint whose text is already inside an earlier one */
   const key = x => stripTags(x).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const out = list.filter((x, i) => { const k = key(x); return k && !list.slice(0, i).some(y => key(y).includes(k)); });
@@ -3199,12 +3482,16 @@ function showHint(a){
    if Show Me finishes the part, the part earns no credit (final-scan decision #2). */
 async function showMe(a){
   if (!a.w || a.finished || a.solving) return;
+  const partsBefore = a.parts.length;
   a.shown = true; a.partShown = true; a.partShows = (a.partShows || 0) + 1; a.solving = true; a.stepOnly = true; a.revealing = true;
   clearHint(a); a.ui.fb.innerHTML = '';
   a.ui.ctr.querySelectorAll('button').forEach(b => b.disabled = true);
   try { if (a.w.solvePart) await a.w.solvePart(); else await a.w.solve(); } catch(e){ console.error(e); }
   a.solving = false; a.stepOnly = false; a.revealing = false;
-  if (!a.finished && !a.dead){ a.partShown = true; sayA(a, 'Here’s the next step. Keep going, or select Show Me again.', 'info'); renderCtrls(a); }
+  /* 1.8.0 (Review #74): if this click finished the part, the next part starts clean: no Show Me and no message until a mistake there */
+  if (!a.finished && !a.dead){
+    if (a.parts.length > partsBefore){ a.partShown = false; a.partShows = 0; a.partErrors = 0; a.partEndShown = false; sayA(a, '', 'clear'); renderCtrls(a); }
+    else { a.partShown = true; sayA(a, 'Here’s the next step. Keep going, or select Show Me again.', 'info'); renderCtrls(a); } }
 }
 function renderCtrls(a){
   const ctr = a.ui.ctr; ctr.innerHTML = ''; if (a.dead) return;
@@ -3265,12 +3552,12 @@ function onlyParts(cfg, only, total){
 function renderLesson(L){
   const r = R(L), pg = pageOf(L);
   const wrap = el('div', 'lesson');
-  wrap.innerHTML = `<div class="lhead"><div class="titlerow"><h1>${WDC} ${pg}: ${L.title} ${r.passed ? CHECK : ''}</h1>${minTxt(L.min)}</div><a href="#doit" class="skipdoit">Skip to Do It</a></div>`;
+  wrap.innerHTML = `<div class="lhead"><div class="titlerow"><h1>${WDC} ${pg}: ${L.title} ${r.passed ? CHECK : ''}</h1>${minTxt(L.min)}</div></div>`;
   const card = el('div', 'lcard');
-  const learn = el('section', 'col learn'); learn.setAttribute('aria-labelledby', 'learn-h');
-  learn.innerHTML = `<div class="colhead"><h2 class="ctitle" id="learn-h">Learn It</h2><button type="button" class="caret" aria-expanded="true" aria-controls="learnBody" aria-label="Collapse Learn It">◂</button></div><div class="colbody learnbody" id="learnBody" tabindex="0" role="region" aria-label="Learn It content">${keepMath(L.learn)}</div>`;
+  const learn = el('section', 'col learn'); learn.id = 'learn'; learn.tabIndex = -1; learn.setAttribute('aria-labelledby', 'learn-h');
+  learn.innerHTML = `<div class="colhead"><h2 class="ctitle" id="learn-h">Learn It</h2><a href="#doit" class="jump skipdoit">Skip to Do It</a><button type="button" class="caret" aria-expanded="true" aria-controls="learnBody" aria-label="Collapse Learn It">◂</button></div><div class="colbody learnbody" id="learnBody" tabindex="0" role="region" aria-label="Learn It content">${keepMath(L.learn)}</div>`;
   const doit = el('section', 'col doit'); doit.id = 'doit'; doit.tabIndex = -1; doit.setAttribute('aria-labelledby', 'doit-h');
-  doit.innerHTML = `<div class="colhead"><h2 class="ctitle" id="doit-h">Do It</h2><span class="dstatus">${isRedo(L) ? 'Redo' : r.passed ? '✓ Passed' : r.done ? 'Not yet passed' : 'Pass the Do It to finish this ' + WD}</span><button type="button" class="caret" aria-expanded="true" aria-controls="doBody" aria-label="Collapse Do It">▸</button></div><div class="colbody" id="doBody"></div>`;
+  doit.innerHTML = `<div class="colhead"><h2 class="ctitle" id="doit-h">Do It</h2><a href="#learn" class="jump backlearn">Back to Learn It</a><span class="dstatus">${isRedo(L) ? 'Redo' : r.passed ? '✓ Passed' : r.done ? 'Not yet passed' : ''}</span><button type="button" class="caret" aria-expanded="true" aria-controls="doBody" aria-label="Collapse Do It">▸</button></div><div class="colbody" id="doBody"></div>`;
   wrapTables(learn.querySelector('.learnbody'));
   card.append(learn, doit); wrap.append(card); main.append(wrap);
   const panes = [learn, doit];
@@ -3281,6 +3568,7 @@ function renderLesson(L){
     card.classList.toggle('one', !!panes.find(q => q.classList.contains('collapsed')));
   }); });
   wrap.querySelector('.skipdoit').addEventListener('click', e => { e.preventDefault(); doit.focus(); doit.scrollIntoView({ block:'start' }); });
+  wrap.querySelector('.backlearn').addEventListener('click', e => { e.preventDefault(); learn.focus(); learn.scrollIntoView({ block:'start' }); });
   const body = doit.querySelector('#doBody');
   const note = el('div'); body.append(note);
   if (r.passed) note.innerHTML = `<div class="revisit">${CHECK} You've passed this ${WD}. Here's a fresh version if you'd like more practice.</div>`;
@@ -3331,7 +3619,7 @@ function lessonAttempt(L, ui, v, doitEl, o){
 function renderCards(){
   const wrap = el('div', 'cards');
   const anyQ = CARDS.some(c => c.q);
-  wrap.innerHTML = `<div class="lhead"><div class="titlerow"><h1>Cheat sheet ${cardsDone() ? CHECK : ''}</h1></div><p class="sub">${anyQ ? 'Answer the question on each card in your head, then select the card (or press Enter) to flip it and check.' : 'Select a card (or press Enter) to flip it.'} Flip every card once to complete the cheat sheet.</p></div>
+  wrap.innerHTML = `<div class="lhead"><div class="titlerow"><h1>Cheat Sheet ${cardsDone() ? CHECK : ''}</h1></div><p class="sub">${anyQ ? 'Answer the question on each card in your head, then select the card (or press Enter) to flip it and check.' : 'Select a card (or press Enter) to flip it.'} Flip every card once to complete the cheat sheet.</p></div>
   <div class="btnrow"><button type="button" class="btn btn-secondary" id="flipAll">Flip all</button></div>
   <div class="flashcard-grid">${CARDS.map(c => `<button type="button" class="flashcard" aria-pressed="false"><span class="fc-inner"><span class="fc-front"><small>${c.k || ''}</small><span class="fct">${c.q || c.t}</span><small>Select to reveal</small></span><span class="fc-back" aria-hidden="true"><span class="fct">${c.t}</span><span>${c.b}</span></span></span></button>`).join('')}</div>`;
   main.append(wrap);
@@ -3373,6 +3661,22 @@ const FQ = C.final ? C.final.questions : [];
 /* round 4 (#9): a retake never repeats the student's last try. A slot with alternative questions ([q1, q2, …]) switches to
    a different alternative, and a question built again with new numbers is rebuilt until it differs from last time. */
 const fSig = it => JSON.stringify([it.q, it.choices || null, it.items ? it.items.map(x => x.t) : null, it.rows || null]);
+/* 1.8.1 (Review #86): a question whose right answer would land on no more than half the letters once its choices are put in order.
+   From 1.8.3, such a list with a natural order (ranges and the like) is reversed in about half the versions; number lists always draw their direction. */
+const STUCK = {}, EXTREME = {};
+function slotStuck(q, i, ai){
+  const key = i + ':' + ai; if (key in STUCK) return STUCK[key];
+  const pos = new Set(); let ends = true;
+  for (let t = 1; t <= 12; t++){ let it; try { it = q.build(F.mulberry(t * 104729 + i * 31 + ai * 7)); } catch (e){ break; }
+    if (!it || it.type !== 'choice' || !Array.isArray(it.choices) || !Number.isInteger(it.ans)) break;
+    const r = it.choices[it.ans]; let list = it.choices;
+    if (allNum(list)) list = list.slice().sort((p, q2) => choiceVal(p) - choiceVal(q2)); else if (!ORDERED(list)) break;
+    pos.add(list.indexOf(r)); ends = ends && allNum(list) && (list.indexOf(r) === 0 || list.indexOf(r) === list.length - 1); }
+  /* stuck: the ordered right answer reaches no more than half the letters */
+  const k = (q.build(F.mulberry(7)).choices || []).length || 1;
+  EXTREME[key] = pos.size > 0 && ends;
+  return (STUCK[key] = pos.size > 0 && pos.size <= Math.floor(k / 2));
+}
 function finalVersion(seed, prev){
   const R0 = F.mulberry(seed);
   return FQ.map((slot, i) => { const alts = [].concat(slot); const p = prev && prev[i];
@@ -3380,7 +3684,21 @@ function finalVersion(seed, prev){
     if (p && alts.length > 1 && ai === p.alt) ai = (ai + 1 + Math.floor(R0() * (alts.length - 1))) % alts.length;
     const q = alts[ai]; let item = null;
     for (let t = 0; t < 12; t++){ item = q.build(F.mulberry(seed + (i + 1) * 101 + t * 7919)); if (!p || p.alt !== ai || fSig(item) !== p.sig) break; }
-    return Object.assign({ tests: q.tests || [] }, item, { tests: item.tests || q.tests || [], _alt: ai, _sig: fSig(item) }); });
+    const out = Object.assign({ tests: q.tests || [] }, item, { tests: item.tests || q.tests || [], _alt: ai, _sig: fSig(item) });
+    /* 1.8.1 (Review #86): number choices go in ascending order; other choice lists (unless keepOrder or a natural order such as I–IV) get the
+       right answer at a random position for this try, so no letter is always right and there is no pattern */
+    if (out.type === 'choice' && Number.isInteger(out.ans) && Array.isArray(out.choices) && out.choices.length > 1 && !out.keepOrder){
+      const right = out.choices[out.ans];
+      const stuck = slotStuck(q, i, ai);
+      if (giveaway(out.q, out.choices, right, EXTREME[i + ':' + ai])){ const pos = strKey(`${seed}|${i}|${ai}|place`) % out.choices.length;
+        out.choices = unorder(out.choices, out.ans, pos, F.mulberry(strKey(`${seed}|${i}|${ai}|mix`))); out.ans = out.choices.indexOf(right); }
+      /* 1.8.3: number lists go in increasing or decreasing order, the direction drawn per version, so the right answer reaches more letters */
+      else if (allNum(out.choices)){ out.choices = out.choices.slice().sort((p, q) => choiceVal(p) - choiceVal(q)); if (strKey(`${seed}|${i}|${ai}|dir`) % 2) out.choices.reverse(); out.ans = out.choices.indexOf(right); }
+      else if (ORDERED(out.choices)){ if (stuck && out.choices.length > 2 && !out.choices.some(FIXED_CH) && strKey(`${seed}|${i}|${ai}|dir`) % 2){ out.choices = out.choices.slice().reverse(); out.ans = out.choices.indexOf(right); }
+        else if (out.choices.length === 2){ const pos = strKey(`${seed}|${i}|${ai}|place`) % 2; out.choices = placeAt(out.choices, out.ans, pos); out.ans = out.choices.indexOf(right); } }
+      else if (!FIXED_CH(right)){ const mov = out.choices.filter(c => !FIXED_CH(c)).length, pos = strKey(`${seed}|${i}|${ai}|place`) % mov;
+        out.choices = placeAt(out.choices, out.ans, pos); out.ans = out.choices.indexOf(right); } }
+    return out; });
 }
 function coverage(items){ const ids = new Set(IDEAS.map(x => x.id)); const hit = new Set(); items.forEach(it => it.tests.forEach(t => { if (ids.has(t)) hit.add(t); })); return { hit: hit.size, total: ids.size, frac: ids.size ? hit.size / ids.size : 0, missing: [...ids].filter(t => !hit.has(t)) }; }
 const ansList = a => [].concat(a).map(x => typeof x === 'number' ? [String(x), F.n(x)] : [x]).flat();
@@ -3502,7 +3820,7 @@ function renderFinal(){
       if (!st.review){
         const it = items[st.at];
         card.append(el('h3', 'fq-head', `Question ${st.at + 1} of ${N}`));
-        if (st.at === 0) card.append(el('p', 'sub fq-enter', 'Press Enter after typing or choosing an answer to go to the next question.'));
+        if (st.at === 0) card.append(el('p', 'sub fq-enter', 'After typing or choosing an answer, press Enter or select Next to go to the next question.'));
         const qhost = el('div', 'fq-body'); card.append(qhost);
         drawQ(qhost, it, st.at, st.ans[st.at], val => { st.ans[st.at] = val; save(); const nb = strip.children[st.at]; nb.classList.toggle('answered', answered(it, val)); nb.setAttribute('aria-label', `Question ${st.at + 1}, ${answered(it, val) ? 'answered' : 'not answered'}`); });
         /* Enter in an answer box or on a choice submits that answer and moves on to the next question (or the review screen) */
@@ -3537,7 +3855,7 @@ function renderFinal(){
       S.fcur = null; S.att.finished = true; save(); refresh();
       const h1 = main.querySelector('.lhead h1'); if (finalPassed() && h1 && !h1.querySelector('.ck')) h1.insertAdjacentHTML('beforeend', ' ' + CHECK);
       const tally = tallyTxt(pts, N, pass);
-      body.innerHTML = `<div class="result-card ${pass ? 'is-pass' : 'is-fail'}" tabindex="-1">${pass ? ICON_PASS : ICON_FAIL}<div><div class="rc-line"><b class="done-word">${pass ? 'Passed.' : 'Not yet passed.'}</b> <span class="rc-l1">${pass ? 'You passed the Final Challenge!' : ''} ${tally}</span> <b class="rc-l2">${pass ? DONE_MSG : nextStepTxt()}</b></div></div>${pass && !reduceMotion() ? '<span class="burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>' : ''}</div>`;
+      body.innerHTML = `<div class="result-card ${pass ? 'is-pass' : 'is-fail'}" tabindex="-1">${pass ? ICON_PASS : ICON_FAIL}<div><div class="rc-line"><b class="done-word">${pass ? 'Passed.' : 'Not yet passed.'}</b> <span class="rc-l1">${pass ? 'You passed the Final Challenge!' : ''} ${tally}</span> <b class="rc-l2">${pass ? DONE_HTML : nextStepTxt()}</b></div></div>${pass && !reduceMotion() ? '<span class="burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>' : ''}</div>`;
       if (!finalLocked()){ const row = el('div', 'btnrow'); row.append(btn('Take a new Final Challenge', pass ? 'b2' : 'b1', start)); body.append(row); }
       else body.append(redoBox());
       if (RATE_ON) body.append(rateCard());
@@ -3616,7 +3934,7 @@ function renderReport(host, scroll){
   const lbl = st => `<span class="lbl ${st === 'Passed' ? 'Strong' : st === 'Review' || st === 'Not yet passed' || st === 'Redo' ? 'Needs' : 'Explored'}">${st}</span>`;
   host.innerHTML = `<div class="reportbox"><div class="printhead">${LOGO ? `<img src="${LOGO}" alt="${LOGO_ALT}">` : ''}<div><b>${[BRAND, CHAPTER].filter(Boolean).join(' · ')}</b>${PARTL} · Results printed ${new Date().toLocaleDateString()}</div></div>
     <h2 class="rtitle">Your results</h2>
-    ${fin ? `<div class="big-pf ${fin.last ? 'is-pass' : 'is-fail'}">${fin.last ? 'Final Challenge: Passed' : 'Final Challenge: Not yet passed'}</div>${fin.n ? `<p class="center">${tallyTxt(fin.pts, fin.n, fin.last)}</p>` : ''}${fin.last ? `<p class="center">${DONE_MSG}</p>` : `<p class="center">${nextStepTxt()}</p>`}` : `<p class="center">${C.final ? (finalLocked() ? unlockTxt() + ' ' : 'The Final Challenge is unlocked. ') : ''}${Math.round(100 * d / COUNTED)}% complete so far.</p>`}
+    ${fin ? `<div class="big-pf ${fin.last ? 'is-pass' : 'is-fail'}">${fin.last ? 'Final Challenge: Passed' : 'Final Challenge: Not yet passed'}</div>${fin.n ? `<p class="center">${tallyTxt(fin.pts, fin.n, fin.last)}</p>` : ''}${fin.last ? `<p class="center">${DONE_HTML}</p>` : `<p class="center">${nextStepTxt()}</p>`}` : `<p class="center">${C.final ? (finalLocked() ? unlockTxt() + ' ' : 'The Final Challenge is unlocked. ') : ''}${Math.round(100 * d / COUNTED)}% complete so far.</p>`}
     ${solid.length ? `<div class="solid"><div class="solid-k">Solid in</div><ul class="solid-list">${solid.map(t => `<li><span aria-hidden="true">✓</span> ${t}</li>`).join('')}</ul></div>` : ''}
     <h3 class="sh">${cap1(WDS)}</h3>
     <div class="skills">${LS.map(L => `<div class="skill"><div><b>${WDC} ${pageOf(L)}: ${L.title}</b></div><div>${lbl(stat(L))}</div></div>`).join('')}</div>
@@ -3757,7 +4075,8 @@ const FBX = (() => {
 function rateCard(){ return FBX.rateCard(); }
 
 /* test hooks (used for automated checks) */
-window.__fom = { version: (window.FOM_SHELL || {}).version, S, W, PAGES, go, showMe: () => S.att && showMe(S.att), setSpeed: s => { SPEED = s; }, matches, KEY, att: () => S.att,
+window.__fom = { version: (window.FOM_SHELL || {}).version, S, W, PAGES, go: i => { fsUsed = true; go(i); },   /* tools and the Review Tool navigate without the full-screen reminder */
+  showMe: () => S.att && showMe(S.att), setSpeed: s => { SPEED = s; }, matches, KEY, att: () => S.att,
   redoList: () => redoList().map(L => L.n), partScore, weightOf,
   coverage: seed => coverage(finalVersion(seed)), finalVersion, IDEAS, pointsOf, normalize, FQ, FINAL_PASS, PASS,
   MIN_POINTS, MAX_POINTS, feedback: FBX,
